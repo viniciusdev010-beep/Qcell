@@ -1,0 +1,38 @@
+name: Publicar Qcell
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: qcell-production
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Verificar configuração do Cloudflare
+        id: cloudflare
+        env:
+          ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [[ -n "$ACCOUNT_ID" && -n "$API_TOKEN" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Build validado. Configure os secrets do Cloudflare para ativar a publicação."
+          fi
+      - uses: cloudflare/wrangler-action@v4
+        if: steps.cloudflare.outputs.ready == 'true'
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

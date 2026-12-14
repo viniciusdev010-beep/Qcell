@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+<defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#183565"/><stop offset="1" stop-color="#020617"/></linearGradient></defs>
+<path fill="url(#b)" d="M0 0h600v450H0z"/>
+<g stroke="#7dd3fc" stroke-width="6" fill="none"><rect x="238" y="85" width="124" height="226" rx="22"/><path d="M281 104h38m-33 188h28"/></g>
+<text x="300" y="364" fill="#e2e8f0" text-anchor="middle" font-family="sans-serif" font-size="22">Foto indisponível</text></svg>

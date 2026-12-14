@@ -1,0 +1,13 @@
+name = "qcell"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-14"
+workers_dev = true
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/media/*"]
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "qcell-media"

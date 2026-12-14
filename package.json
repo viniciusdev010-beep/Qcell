@@ -1,0 +1,22 @@
+{
+  "name": "qcell",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/check-db.mjs",
+    "start": "npm run build && node scripts/local.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@google/model-viewer": "4.1.0",
+    "@neondatabase/serverless": "1.0.2",
+    "lucide": "0.468.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.15",
+    "tailwindcss": "3.4.17",
+    "wrangler": "4.57.0"
+  }
+}

@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qorvian | Loja Oficial de Smartphones</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Configuração Personalizada Tailwind -->
+  <script>
+    if(window.tailwind) tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              400: '#60a5fa',
+              500: '#0077ff',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            },
+            accent: {
+              500: '#0ea5e9',
+              600: '#0284c7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<meta name="description" content="Compare smartphones novos e seminovos da Qorvian. Escolha cor e armazenamento e consulte a loja pelo WhatsApp.">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:145px}
+.spot{background:radial-gradient(ellipse at 75% 65%,#183565,transparent 54%),#080f20;border-bottom:1px solid #213457}
+.feature{display:flex;align-items:center;justify-content:center;gap:6%;padding:25px 0}
+.feature img{width:44%;height:auto;max-width:250px;border-radius:14%;transform:rotate(-7deg);box-shadow:0 22px 45px #0007;transition:.3s}
+.feature:hover img{transform:rotate(-3deg) scale(1.03)}
+@media(max-width:767px){.feature{border-top:1px solid #ffffff25;justify-content:start}.feature img{width:27%;margin-left:5px}.feature strong{font-size:16px}}
+summary{cursor:pointer;color:white;font-weight:600;padding:16px 0}
+details{border-bottom:1px solid #263449;padding-bottom:10px}
+:focus-visible{outline:3px solid #38bdf8!important;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+
+<script src="catalogo.js"></script>
+<main class="max-w-xl mx-auto px-6 py-20 space-y-6">
+<h1 class="text-3xl font-bold">Editor local • Qorvian</h1>
+<p>Edite os produtos e configure o WhatsApp. Os rascunhos ficam neste navegador. Para publicar, baixe o catálogo e substitua o arquivo <code>catalogo.js</code> na pasta da loja.</p>
+<div class="flex flex-wrap gap-3">
+<button class="bg-blue-600 rounded-xl p-3" onclick="openOwnerPanelModal()">Editar produtos</button>
+<button class="bg-slate-800 p-3 rounded-xl" onclick="openWhatsappConfigModal()">WhatsApp</button>
+<button class="bg-emerald-600 p-3 rounded-xl" onclick="downloadCatalog()">Baixar catálogo</button></div>
+<p id="status" role="status" class="text-sky-300"></p>
+<p class="text-sm text-slate-400">Mantenha o editor fora da publicação. O IMEI fica no navegador e não entra no arquivo exportado.</p>
+</main>  <!-- ========================================== -->
+  <!-- MODAL DO PAINEL DO PROPRIETÁRIO            -->
+  <!-- ========================================== -->
+  <div id="ownerPanelModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div onclick="closeOwnerPanelModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-5xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      
+      <!-- Cabeçalho do Painel -->
+      <div class="p-5 sm:p-6 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-blue-600/20 border border-blue-500/30 text-blue-400 flex items-center justify-center shrink-0">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-lg sm:text-xl font-extrabold text-white">Painel do Proprietário</h3>
+              <span class="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 text-[10px] font-bold uppercase">Qorvian Admin</span>
+            </div>
+            <p class="text-xs text-slate-400">Cadastre novos smartphones com foto, preços, cores e gerencie o estoque da vitrine.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="closeOwnerPanelModal()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Corpo em Duas Colunas -->
+      <div class="overflow-y-auto p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7">
+        
+        <!-- Coluna Esquerda: Formulário de Cadastro de Novo Smartphone -->
+        <form id="ownerAddProductForm" onsubmit="handleOwnerAddProduct(event)" class="lg:col-span-7 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-blue-400 flex items-center gap-2">
+              <i id="ownerFormIcon" data-lucide="smartphone" class="w-4 h-4"></i>
+              <span id="ownerFormTitle">Adicionar Novo Smartphone</span>
+            </h4>
+            <div class="flex items-center gap-2">
+              <button 
+                type="button" 
+                id="ownerCancelEditBtn" 
+                onclick="cancelEditOwnerProduct()" 
+                class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold transition-colors"
+              >
+                Cancelar edição
+              </button>
+              <span class="text-[11px] text-slate-400">* Campos obrigatórios</span>
+            </div>
+          </div>
+
+          <!-- Upload de Foto / URL da Foto -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Foto do Smartphone *
+            </label>
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="w-full sm:w-32 h-32 rounded-2xl bg-slate-900 border-2 border-dashed border-slate-700 overflow-hidden flex items-center justify-center shrink-0 relative">
+                <img id="ownerPhotoPreview" src="" alt="Preview" class="hidden w-full h-full object-cover">
+                <div id="ownerPhotoPlaceholder" class="text-center p-2 text-slate-500">
+                  <i data-lucide="image-plus" class="w-7 h-7 mx-auto mb-1 text-blue-400"></i>
+                  <span class="block text-[10px] font-medium">Sem foto</span>
+                </div>
+              </div>
+
+              <div class="flex-1 w-full space-y-2.5">
+                <label class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20">
+                  <i data-lucide="upload" class="w-4 h-4"></i>
+                  <span>Escolher Foto do Celular / Computador</span>
+                  <input type="file" id="ownerPhotoFile" accept="image/*" onchange="handleOwnerPhotoUpload(event)" class="hidden">
+                </label>
+
+                <input 
+                  type="text" 
+                  id="ownerPhotoUrl" 
+                  oninput="handleOwnerPhotoUrlInput(this.value)"
+                  placeholder="Ou cole o link (URL) de uma imagem..." 
+                  class="w-full bg-slate-900 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none"
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Nome, Marca e Categoria -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3.5">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Nome do Modelo *</label>
+              <input type="text" id="ownerModelName" required placeholder="Ex: iPhone 16 Pro 256GB" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Marca *</label>
+              <select id="ownerBrand" onchange="toggleOwnerBatteryHealthField()" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                <option value="Apple">Apple</option>
+                <option value="Samsung">Samsung</option>
+                <option value="Xiaomi">Xiaomi</option>
+                <option value="Motorola">Motorola</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Categoria *</label>
+              <select id="ownerCondition" onchange="handleOwnerConditionChange()" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                <option value="Lacrado">Lacrado</option>
+                <option value="Seminovo">Seminovo</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Saúde da Bateria (Exclusivo Apple) -->
+          <!-- Saúde da Bateria (Exclusivo Apple Seminovo) -->
+          <div id="ownerBatteryHealthWrapper" class="hidden bg-slate-950/70 border border-emerald-500/25 rounded-2xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="ownerBatteryHealth" class="block text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+                <i data-lucide="battery-charging" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>Saúde da Bateria Apple (%)</span>
+              </label>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold">Apple Seminovo</span>
+            </div>
+            <div class="relative">
+              <input 
+                type="number" 
+                id="ownerBatteryHealth" 
+                min="1" 
+                max="100" 
+                placeholder="Ex: 92" 
+                class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded-xl pl-3.5 pr-9 py-2 text-sm text-white font-semibold outline-none"
+              >
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+            </div>
+            <p class="text-[11px] text-slate-400">Obrigatório apenas para iPhones seminovos. Quando o aparelho for lacrado, este campo não é necessário.</p>
+          </div>
+
+          <!-- IMEI do Aparelho (Controle Interno do Proprietário) -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="ownerImei" class="block text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+                <i data-lucide="hash" class="w-3.5 h-3.5 text-blue-400"></i>
+                <span>IMEI do Aparelho (15 dígitos)</span>
+              </label>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-semibold">Visível apenas no painel</span>
+            </div>
+            <input 
+              type="text" 
+              id="ownerImei" 
+              inputmode="numeric"
+              maxlength="15"
+              oninput="this.value = this.value.replace(/\D/g, '').slice(0, 15)"
+              placeholder="Ex: 356938035643809" 
+              class="w-full bg-slate-900 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-sm text-white font-mono tracking-wider outline-none"
+            >
+            <p class="text-[11px] text-slate-400">Digite *#06# no aparelho para consultar o IMEI. Esse dado fica protegido no controle interno da loja.</p>
+          </div>
+
+          <!-- Preço à Vista e Preço Antigo -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Preço à Vista (R$) *</label>
+              <input type="number" step="0.01" min="1" id="ownerPrice" required placeholder="Ex: 7499.00" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Preço Antigo (R$)</label>
+              <input type="number" step="0.01" min="0" id="ownerOldPrice" placeholder="Opcional (riscado)" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+            </div>
+          </div>
+
+          <!-- Especificações Técnicas -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Tela</label>
+              <input type="text" id="ownerScreen" placeholder='Ex: 6.7" OLED 120Hz' class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Câmera</label>
+              <input type="text" id="ownerCamera" placeholder="Ex: 48MP ProRAW" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Processador / Chip</label>
+              <input type="text" id="ownerChip" placeholder="Ex: A18 Pro" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+            </div>
+          </div>
+
+          <!-- Armazenamentos e Cores -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Primeira capacidade pelo preço base. Ex.: 128GB, 256GB:3500 (preço total em R$)</label>
+              <input type="text" id="ownerStorages" value="128GB" placeholder="Ex: 128GB, 256GB" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Cores disponíveis (separadas por vírgula)</label>
+              <input type="text" id="ownerColors" value="Preto Titânio, Branco, Azul" placeholder="Ex: Preto, Prata, Azul" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+            </div>
+          </div>
+
+<label class="block text-sm font-semibold" for="ownerStock">Quantidade em estoque</label>
+          <input id="ownerStock" type="number" inputmode="numeric" min="0" step="1" value="1" placeholder="Sem contagem" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3">
+          <p class="text-xs text-slate-400">Total do modelo, somando cores e capacidades. Em branco indica estoque sem contagem. Zero oculta o produto da vitrine. Atualize após cada venda.</p>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Descrição do Aparelho</label>
+            <textarea id="ownerDescription" rows="2" placeholder="Detalhes do smartphone, garantia, acessórios inclusos..." class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none resize-none"></textarea>
+          </div>
+
+          <div class="flex gap-3">
+            <button 
+              type="button" 
+              id="ownerCancelEditBottomBtn" 
+              onclick="cancelEditOwnerProduct()" 
+              class="hidden px-4 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition-all"
+            >
+              Cancelar
+            </button>
+            <button type="submit" id="ownerSubmitProductBtn" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white font-extrabold text-sm shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 active:scale-95">
+              <i id="ownerSubmitBtnIcon" data-lucide="plus-circle" class="w-5 h-5"></i>
+              <span id="ownerSubmitBtnText">Salvar no catálogo local</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Coluna Direita: Lista de Aparelhos e Senha -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-slate-950/60 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <h4 class="text-sm font-bold uppercase tracking-wider text-slate-200">
+                Modelos (<span id="ownerTotalProductsCount">0</span>)
+              </h4>
+              <button type="button" onclick="resetCatalogToDefault()" class="text-[11px] text-slate-400 hover:text-amber-400 underline transition-colors">
+                Restaurar padrão
+              </button>
+            </div>
+
+<p id="inventoryTotals" aria-live="polite" class="text-sm text-sky-300 font-bold"></p>
+            <div id="ownerProductList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+              <!-- Itens renderizados via JS -->
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-400 flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-blue-400 shrink-0"></i>
+            <span>Os smartphones adicionados ficam salvos no seu navegador até você exportar o catálogo.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL DE CONFIGURAÇÃO DO WHATSAPP DA LOJA  -->
+  <!-- ========================================== -->
+  <div id="whatsappConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeWhatsappConfigModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">WhatsApp da Qorvian</h3>
+            <p class="text-xs text-slate-400">Altere o número de destino dos pedidos</p>
+          </div>
+        </div>
+        <button onclick="closeWhatsappConfigModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <label for="whatsappNumberInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+          Número com Código do País + DDD (somente números)
+        </label>
+        <input 
+          type="tel" 
+          id="whatsappNumberInput" 
+          placeholder="Ex: 5586999999999" 
+          class="w-full bg-slate-950 border border-slate-800 focus:border-[#25D366] rounded-xl px-4 py-3 text-sm text-white font-mono outline-none"
+        >
+        <p class="text-[11px] text-slate-400">Padrão Teresina/PI: <code class="text-emerald-400">5586999999999</code> (55 + DDD 86 + número).</p>
+      </div>
+
+      <div class="flex gap-3 pt-1">
+        <button onclick="closeWhatsappConfigModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors">
+          Cancelar
+        </button>
+        <button onclick="saveWhatsappNumber()" class="flex-1 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-extrabold text-xs transition-colors shadow-lg shadow-[#25D366]/20">
+          Salvar Número
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- NOTIFICAÇÃO TOAST FLUTUANTE                -->
+  <!-- ========================================== -->
+  <div style="z-index:100" id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+      <div id="toastIcon" class="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+        <i data-lucide="check" class="w-4 h-4"></i>
+      </div>
+      <span id="toastMessage" class="text-sm font-medium">Redirecionando para o WhatsApp...</span>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- LÓGICA JAVASCRIPT DA LOJA                  -->
+  <!-- ========================================== -->
+  <script>
+    const defaultProductsData = catalog.products;
+    let STORE_WHATSAPP = localStorage.getItem('qorvian_whatsapp_v1') || catalog.whatsapp;
+    function stockOf(p) {
+      if (p.hidden) return 0;
+      return Number.isSafeInteger(p.stock) && p.stock >= 0 ? p.stock : null;
+    }
+
+    function inventorySummary(){
+      const counts = productsData.map(stockOf);
+      const total = counts.reduce((sum,n)=>sum+(n??0),0);
+      const pending = counts.filter(n=>n===null).length;
+      const empty = counts.filter(n=>n===0).length;
+      return total+' em estoque • '+empty+' sem estoque'+(pending?' • '+pending+' sem contagem':'');
+    }
+
+    function adjustStock(id,delta){
+      const p=productsData.find(item=>item.id===id);
+      if (!p) return;
+      const value=(stockOf(p)??0)+delta;
+      if(value<0 || !Number.isSafeInteger(value)) return;
+      p.stock=value;
+      p.hidden=value===0;
+      if(!saveStoredProducts()) return;
+      if(editingOwnerProductId===id) document.getElementById('ownerStock').value=value;
+      statusEditor();
+      renderOwnerProductList();
+    }
+
+    function statusEditor(){
+      document.getElementById('status').textContent = productsData.length+' modelos • '+inventorySummary()+' • WhatsApp '+(STORE_WHATSAPP || 'pendente');
+    }
+    function publicCatalog(){
+      const products=productsData.filter(p=>stockOf(p)!==0).map(({imei,hidden,...product})=>product);
+      return 'const catalog = '+JSON.stringify({whatsapp:STORE_WHATSAPP, products},null,2)+';\n';
+    }
+    function downloadCatalog(){
+      if(!/^55\d{10,11}$/.test(STORE_WHATSAPP) || STORE_WHATSAPP==='5586999999999'){
+        showToast('Configure o WhatsApp da loja antes de exportar.');
+        return;
+      }
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([publicCatalog()],{type:'text/javascript'}));
+      link.download='catalogo.js';
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    }
+    const STORAGE_KEY_PRODUCTS = 'qorvian_catalog_v2';
+    let productsData = loadStoredProducts();
+    let ownerUploadedImageDataUrl = '';
+    let editingOwnerProductId = null;
+    function loadStoredProducts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.warn('Erro ao ler catálogo salvo:', e);
+      }
+      return JSON.parse(JSON.stringify(defaultProductsData));
+    }
+
+    function saveStoredProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(productsData));
+        return true;
+      } catch (e) {
+        productsData=loadStoredProducts();
+        showToast('Atenção: limite de armazenamento do navegador atingido.');
+      }
+    }
+
+    function escapeHtml(text){
+      return String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+    }
+    function formatCurrency(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function openWhatsappConfigModal() {
+      document.getElementById('whatsappNumberInput').value = STORE_WHATSAPP;
+      const modal = document.getElementById('whatsappConfigModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      window.lucide?.createIcons();
+    }
+
+    function closeWhatsappConfigModal() {
+      const modal = document.getElementById('whatsappConfigModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function saveWhatsappNumber() {
+      const raw = document.getElementById('whatsappNumberInput').value.replace(/\D/g, '');
+      if (!/^55[0-9]{10,11}$/.test(raw) || raw==='5586999999999') {
+        showToast('Digite um número válido com DDD (ex: 5586999999999).');
+        return;
+      }
+      STORE_WHATSAPP = raw; statusEditor();
+      localStorage.setItem('qorvian_whatsapp_v1', raw);
+      closeWhatsappConfigModal();
+      showToast('Número de WhatsApp da Qorvian atualizado!');
+    }
+
+    function openOwnerPanelModal() {
+      renderOwnerProductList();
+      const modal = document.getElementById('ownerPanelModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      window.lucide?.createIcons();
+    }
+
+    function closeOwnerPanelModal() {
+      const modal = document.getElementById('ownerPanelModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      cancelEditOwnerProduct();
+    }
+
+    function updateOwnerPhotoPreview(src) {
+      const preview = document.getElementById('ownerPhotoPreview');
+      const placeholder = document.getElementById('ownerPhotoPlaceholder');
+      if (src) {
+        preview.src = src;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        preview.src = '';
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    function handleOwnerPhotoUrlInput(url) {
+      const trimmed = url.trim();
+      if (trimmed) {
+        ownerUploadedImageDataUrl = '';
+        updateOwnerPhotoPreview(trimmed);
+      } else if (!ownerUploadedImageDataUrl) {
+        updateOwnerPhotoPreview('');
+      }
+    }
+
+    function handleOwnerPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 700;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          ownerUploadedImageDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('ownerPhotoUrl').value = '';
+          updateOwnerPhotoPreview(ownerUploadedImageDataUrl);
+          showToast('Foto carregada e otimizada!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function guessColorHex(colorName) {
+      const lower = colorName.toLowerCase();
+      if (lower.includes('preto') || lower.includes('black') || lower.includes('grafite')) return '#1e293b';
+      if (lower.includes('branco') || lower.includes('white') || lower.includes('prata') || lower.includes('silver')) return '#e2e8f0';
+      if (lower.includes('azul') || lower.includes('blue')) return '#3b82f6';
+      if (lower.includes('verde') || lower.includes('green') || lower.includes('menta')) return '#10b981';
+      if (lower.includes('rosa') || lower.includes('pink')) return '#ec4899';
+      if (lower.includes('roxo') || lower.includes('lavanda') || lower.includes('purple')) return '#8b5cf6';
+      if (lower.includes('dourado') || lower.includes('gold') || lower.includes('deserto')) return '#d4af37';
+      if (lower.includes('vermelho') || lower.includes('red')) return '#ef4444';
+      return '#64748b';
+    }
+
+    function toggleOwnerBatteryHealthField() {
+      const brandSelect = document.getElementById('ownerBrand');
+      const condSelect = document.getElementById('ownerCondition');
+      const wrapper = document.getElementById('ownerBatteryHealthWrapper');
+      if (!brandSelect || !condSelect || !wrapper) return;
+
+      if (brandSelect.value === 'Apple' && condSelect.value === 'Seminovo') {
+        wrapper.classList.remove('hidden');
+      } else {
+        wrapper.classList.add('hidden');
+      }
+    }
+
+    function handleOwnerConditionChange() {
+      toggleOwnerBatteryHealthField();
+    }
+
+    function startEditOwnerProduct(productId) {
+      const product = productsData.find(p => p.id === productId);
+      if (!product) return;
+
+      editingOwnerProductId = product.id; document.getElementById('ownerStock').value=stockOf(product) ?? '';
+
+      document.getElementById('ownerModelName').value = product.name || '';
+      document.getElementById('ownerBrand').value = product.brand || 'Apple';
+      document.getElementById('ownerCondition').value = product.condition || 'Lacrado';
+      document.getElementById('ownerBatteryHealth').value = (product.condition === 'Seminovo' && product.batteryHealth) ? product.batteryHealth : '';
+      toggleOwnerBatteryHealthField();
+      document.getElementById('ownerImei').value = product.imei || '';
+      document.getElementById('ownerPrice').value = product.basePrice || '';
+      document.getElementById('ownerOldPrice').value = product.oldPrice || '';
+      document.getElementById('ownerScreen').value = product.screen || '';
+      document.getElementById('ownerCamera').value = product.camera || '';
+      document.getElementById('ownerChip').value = product.chip || '';
+      document.getElementById('ownerDescription').value = product.description || '';
+
+      const storagesText = (product.storages && product.storages.length > 0)
+        ? product.storages.slice().sort((a,b)=>Number(b.size===product.defaultStorage)-Number(a.size===product.defaultStorage)).map(s => s.size+(s.priceModifier?':'+(product.basePrice+s.priceModifier):'')).join(', ')
+        : (product.defaultStorage || '256GB');
+      document.getElementById('ownerStorages').value = storagesText;
+
+      const colorsText = (product.colors && product.colors.length > 0)
+        ? product.colors.map(c => c.name).join(', ')
+        : 'Preto';
+      document.getElementById('ownerColors').value = colorsText;
+
+      if (product.image && product.image.startsWith('data:')) {
+        ownerUploadedImageDataUrl = product.image;
+        document.getElementById('ownerPhotoUrl').value = '';
+      } else {
+        ownerUploadedImageDataUrl = '';
+        document.getElementById('ownerPhotoUrl').value = product.image || '';
+      }
+      updateOwnerPhotoPreview(product.image || '');
+
+      document.getElementById('ownerFormTitle').textContent = `Editando: ${escapeHtml(product.name)}`;
+      document.getElementById('ownerSubmitBtnText').textContent = 'Salvar Alterações';
+      document.getElementById('ownerFormIcon').setAttribute('data-lucide', 'pencil');
+      document.getElementById('ownerSubmitBtnIcon').setAttribute('data-lucide', 'save');
+      document.getElementById('ownerCancelEditBtn').classList.remove('hidden');
+      document.getElementById('ownerCancelEditBottomBtn').classList.remove('hidden');
+
+      renderOwnerProductList();
+      window.lucide?.createIcons();
+
+      const formEl = document.getElementById('ownerAddProductForm');
+      if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function cancelEditOwnerProduct() {
+      editingOwnerProductId = null;
+
+      const formEl = document.getElementById('ownerAddProductForm');
+      if (formEl) {
+        formEl.reset();
+        document.getElementById('ownerStock').value='1';
+        document.getElementById('ownerBrand').value = 'Apple';
+        document.getElementById('ownerCondition').value = 'Lacrado';
+        document.getElementById('ownerBatteryHealth').value = '';
+        toggleOwnerBatteryHealthField();
+        document.getElementById('ownerStorages').value = '128GB';
+        document.getElementById('ownerColors').value = 'Preto Titânio, Branco, Azul';
+      }
+
+      ownerUploadedImageDataUrl = '';
+      updateOwnerPhotoPreview('');
+
+      const formTitle = document.getElementById('ownerFormTitle');
+      const submitText = document.getElementById('ownerSubmitBtnText');
+      const formIcon = document.getElementById('ownerFormIcon');
+      const submitIcon = document.getElementById('ownerSubmitBtnIcon');
+      const cancelTopBtn = document.getElementById('ownerCancelEditBtn');
+      const cancelBottomBtn = document.getElementById('ownerCancelEditBottomBtn');
+
+      if (formTitle) formTitle.textContent = 'Adicionar Novo Smartphone';
+      if (submitText) submitText.textContent = 'Salvar no catálogo local';
+      if (formIcon) formIcon.setAttribute('data-lucide', 'smartphone');
+      if (submitIcon) submitIcon.setAttribute('data-lucide', 'plus-circle');
+      if (cancelTopBtn) cancelTopBtn.classList.add('hidden');
+      if (cancelBottomBtn) cancelBottomBtn.classList.add('hidden');
+
+      renderOwnerProductList();
+      window.lucide?.createIcons();
+    }
+
+    function handleOwnerAddProduct(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('ownerModelName').value.trim();
+      const brand = document.getElementById('ownerBrand').value;
+      const condition = document.getElementById('ownerCondition').value;
+      const isAppleSeminovo = brand === 'Apple' && condition === 'Seminovo';
+      const batteryRaw = parseInt(document.getElementById('ownerBatteryHealth').value, 10);
+      const batteryHealth = isAppleSeminovo && !isNaN(batteryRaw)
+        ? Math.min(100, Math.max(1, batteryRaw))
+        : null;
+      const imei = document.getElementById('ownerImei').value.replace(/\D/g, '').trim();
+      const basePrice = parseFloat(document.getElementById('ownerPrice').value);
+      const oldPriceRaw = parseFloat(document.getElementById('ownerOldPrice').value);
+      const screen = document.getElementById('ownerScreen').value.trim() || 'Consulte';
+      const camera = document.getElementById('ownerCamera').value.trim() || 'Consulte';
+      const chip = document.getElementById('ownerChip').value.trim() || 'Consulte';
+      const description = document.getElementById('ownerDescription').value.trim() || 'Consulte a loja para mais detalhes.';
+
+      const photoUrlInput = document.getElementById('ownerPhotoUrl').value.trim();
+      const finalImage = ownerUploadedImageDataUrl || photoUrlInput;
+
+      if (finalImage !== 'iphone 17 pro max.jpg' && !/^https:\/\/|^data:image\/(png|jpeg|webp);base64,/i.test(finalImage)) {
+        showToast('Por favor, envie uma foto ou cole o link da imagem do smartphone.');
+        return;
+      }
+
+      if (isAppleSeminovo && document.getElementById('ownerBatteryHealth').value !== '' && (isNaN(batteryRaw) || batteryRaw < 1 || batteryRaw > 100)) {
+        showToast('Informe uma saúde da bateria válida entre 1% e 100%.');
+        return;
+      }
+
+      if (imei && imei.length !== 15) {
+        showToast('O IMEI deve conter exatamente 15 dígitos numéricos.');
+        return;
+      }
+
+      if (!name || isNaN(basePrice) || basePrice <= 0) {
+        showToast('Preencha o nome do modelo e um preço válido.');
+        return;
+      }
+
+      const rawStorages = document.getElementById('ownerStorages').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+      const storages = rawStorages.map(entry=>{
+        const [size, amount] = entry.split(':');
+        return {size:size.trim(),priceModifier:amount===undefined?0:Number(amount)-basePrice};
+      });
+      if(!storages.length || storages.some(s=>!s.size || !Number.isFinite(s.priceModifier) || basePrice+s.priceModifier<=0)
+         || new Set(storages.map(s=>s.size)).size!==storages.length || storages[0].priceModifier!==0){
+        showToast('Use a capacidade base primeiro e preços válidos. Ex.: 128GB, 256GB:3500');
+        return;
+      }
+      const countInput=document.getElementById('ownerStock').value;
+      const stock=countInput===''?null:Number(countInput);
+      if(stock!==null && (!Number.isSafeInteger(stock)||stock<0)){
+        showToast('Informe uma quantidade inteira a partir de zero.');
+        return;
+      }
+      const hidden=stock===0;
+
+      const rawColors = document.getElementById('ownerColors').value
+        .split(',')
+        .map(c => c.trim())
+        .filter(Boolean);
+      const colorList = rawColors.length > 0 ? rawColors : ['Preto'];
+      const colors = colorList.map(cName => ({
+        name: cName,
+        hex: guessColorHex(cName)
+      }));
+
+      const fallbackImg = `https://placehold.co/600x450/0f172a/38bdf8?text=${encodeURIComponent(name)}`;
+
+      if (editingOwnerProductId !== null) {
+        const existingIndex = productsData.findIndex(p => p.id === editingOwnerProductId);
+        if (existingIndex !== -1) {
+          const prev = productsData[existingIndex];
+          productsData[existingIndex] = {
+            ...prev,
+            name,
+            brand,
+            condition,
+            batteryHealth,
+            imei: imei || '', hidden, stock,
+            basePrice,
+            oldPrice: !isNaN(oldPriceRaw) && oldPriceRaw > basePrice ? oldPriceRaw : null,
+            isNew: condition === 'Lacrado',
+            screen,
+            camera,
+            chip,
+            defaultStorage: storages[0].size,
+            image: finalImage,
+            fallbackImage: fallbackImg,
+            description,
+            colors,
+            storages
+          };
+
+          if(!saveStoredProducts()) return;
+          statusEditor();
+          cancelEditOwnerProduct();
+          showToast(`${name} atualizado com sucesso!`);
+          return;
+        }
+      }
+
+      const newProduct = {
+        id: Date.now(),
+        name,
+        brand,
+        condition,
+        batteryHealth,
+        imei: imei || '', hidden, stock,
+        basePrice,
+        oldPrice: !isNaN(oldPriceRaw) && oldPriceRaw > basePrice ? oldPriceRaw : null,
+        discountBadge: '',
+        isNew: condition === 'Lacrado',
+        screen,
+        camera,
+        chip,
+        defaultStorage: storages[0].size,
+        image: finalImage,
+        fallbackImage: fallbackImg,
+        description,
+        colors,
+        storages
+      };
+
+      productsData.unshift(newProduct);
+      if(!saveStoredProducts()) return;
+      statusEditor();
+      cancelEditOwnerProduct();
+
+      showToast(`${name} (${condition}) salvo no editor!`);
+    }
+
+    function renderOwnerProductList() {
+      const listContainer = document.getElementById('ownerProductList');
+      const countEl = document.getElementById('ownerTotalProductsCount');
+      if (!listContainer) return;
+
+      countEl.textContent = productsData.length;
+      document.getElementById('inventoryTotals').textContent=inventorySummary();
+
+      if (productsData.length === 0) {
+        listContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Nenhum aparelho cadastrado no momento.</p>`;
+        return;
+      }
+
+      listContainer.innerHTML = productsData.map(p => {
+        const cond = p.condition || 'Lacrado';
+        const condStyle = cond === 'Seminovo'
+          ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+          : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        const batteryBadge = (p.brand === 'Apple' && cond === 'Seminovo' && p.batteryHealth)
+          ? `<span class="inline-block mt-1 mr-1 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300">Bateria: ${p.batteryHealth}%</span>`
+          : '';
+        const imeiBadge = p.imei
+          ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-amber-300">IMEI: ${p.imei}</span>`
+          : `<span class="inline-block mt-1 text-[10px] text-slate-500">IMEI não informado</span>`;
+        const isBeingEdited = editingOwnerProductId === p.id;
+        const cardBorderClass = isBeingEdited
+          ? 'border-blue-500 bg-blue-950/25'
+          : 'border-slate-800 bg-slate-900';
+
+        return `
+        <div class="${cardBorderClass} border rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2.5 transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <img 
+              src="${escapeHtml(p.image)}" 
+              alt="${escapeHtml(p.name)}" 
+              onerror="this.onerror=null;this.src='telefone.svg'"
+              class="w-12 h-12 rounded-lg object-cover shrink-0 bg-slate-950"
+            >
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h5 class="text-xs font-bold text-white truncate">${escapeHtml(p.name)}</h5>
+                <span class="px-1.5 py-0.5 rounded border text-[9px] font-bold uppercase shrink-0 ${condStyle}">${cond}</span>
+              </div>
+              <span class="block text-[11px] text-slate-400">${escapeHtml(p.brand)} • ${formatCurrency(p.basePrice)}</span>
+              <div class="mt-2 flex flex-wrap items-center gap-2 text-xs">
+              <button type="button" aria-label="Retirar uma unidade de ${escapeHtml(p.name)}" onclick="adjustStock(${p.id},-1)" ${!stockOf(p)?'disabled':''} class="w-8 h-8 shrink-0 rounded-lg bg-slate-800 disabled:opacity-30">−</button>
+              <strong class="${stockOf(p)===0?'text-amber-300':'text-sky-300'}">${stockOf(p)===null?'Sem contagem':stockOf(p)+' un.'}</strong>
+              <button type="button" aria-label="Adicionar uma unidade de ${escapeHtml(p.name)}" onclick="adjustStock(${p.id},1)" class="w-8 h-8 shrink-0 rounded-lg bg-blue-600">+</button>
+              </div><div>${p.hidden?'Fora de estoque • ':''}${batteryBadge}${imeiBadge}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button 
+              type="button"
+              onclick="startEditOwnerProduct(${p.id})" 
+              class="p-2 rounded-lg bg-slate-800 hover:bg-blue-500/20 text-slate-300 hover:text-blue-400 transition-colors"
+              title="Editar aparelho"
+            >
+              <i data-lucide="pencil" class="w-4 h-4"></i>
+            </button>
+            <button 
+              type="button"
+              onclick="deleteOwnerProduct(${p.id})" 
+              class="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-colors"
+              title="Remover aparelho da loja"
+            >
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      window.lucide?.createIcons();
+    }
+
+    function deleteOwnerProduct(productId) {
+      if(!confirm('Remover este modelo do rascunho?')) return;
+      const target = productsData.find(p => p.id === productId);
+      if (!target) return;
+
+      if (editingOwnerProductId === productId) {
+        cancelEditOwnerProduct();
+      }
+
+      productsData = productsData.filter(p => p.id !== productId);
+      if(!saveStoredProducts()) return;
+      statusEditor();
+      renderOwnerProductList();
+      showToast(`${target.name} removido do editor.`);
+    }
+
+    function resetCatalogToDefault() {
+      if(!confirm('Substituir o rascunho pelo catálogo publicado?')) return;
+      cancelEditOwnerProduct();
+      productsData = JSON.parse(JSON.stringify(defaultProductsData));
+      if(!saveStoredProducts()) return;
+      statusEditor();
+      renderOwnerProductList();
+      showToast('Catálogo restaurado para os modelos padrão!');
+    }
+
+    // ==========================================
+    // NOTIFICAÇÃO TOAST
+    // ==========================================
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = message;
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+
+    toggleOwnerBatteryHealthField();statusEditor();window.lucide?.createIcons();
+</script></body></html>

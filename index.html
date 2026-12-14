@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Qorvian | Loja Oficial de Smartphones</title>
+  <title>Qcell | Smartphones by Qorvian Labs</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,7 +18,7 @@
 
   <!-- Configuração Personalizada Tailwind -->
   <script>
-    tailwind.config = {
+    if(window.tailwind) tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -44,16 +44,27 @@
       }
     }
   </script>
+<meta name="description" content="Compare smartphones novos e seminovos da Qcell. Escolha cor e armazenamento e consulte a loja pelo WhatsApp.">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:145px}
+.spot{background:radial-gradient(ellipse at 75% 65%,#183565,transparent 54%),#080f20;border-bottom:1px solid #213457}
+.feature{display:flex;align-items:center;justify-content:center;gap:6%;padding:25px 0}
+.feature img{width:44%;height:auto;max-width:250px;border-radius:14%;transform:rotate(-7deg);box-shadow:0 22px 45px #0007;transition:.3s}
+.feature:hover img{transform:rotate(-3deg) scale(1.03)}
+@media(max-width:767px){.feature{border-top:1px solid #ffffff25;justify-content:start}.feature img{width:27%;margin-left:5px}.feature strong{font-size:16px}}
+summary{cursor:pointer;color:white;font-weight:600;padding:16px 0}
+details{border-bottom:1px solid #263449;padding-bottom:10px}
+:focus-visible{outline:3px solid #38bdf8!important;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
 
-  <!-- ========================================== -->
-  <!-- BARRA DE ANÚNCIO SUPERIOR                  -->
-  <!-- ========================================== -->
-  <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
-    <span><strong>Qorvian Smartphones</strong> • Os melhores aparelhos novos e seminovos com garantia e atendimento imediato!</span>
-  </div>
-
+<meta property="og:title" content="Qcell | Smartphones by Qorvian Labs">
+<meta property="og:description" content="Encontre smartphones e peça pelo WhatsApp.">
+<meta property="og:image" content="https://qcell.qorvian.workers.dev/iphone%2017%20pro%20max.jpg">
+<link rel="stylesheet" href="qcell.css">
+<script src="catalogo.js"></script><script src="qcell.js" defer></script>
   <!-- ========================================== -->
   <!-- CABEÇALHO PRINCIPAL                        -->
   <!-- ========================================== -->
@@ -61,20 +72,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       
       <!-- Logo Oficial Qorvian -->
-      <a href="#" onclick="filterByBrand('Todas'); return false;" class="flex items-center gap-3 shrink-0 group">
+      <a href="#" onclick="resetFilters()" class="flex items-center gap-3 shrink-0 group">
         <div class="w-12 h-12 rounded-2xl bg-[#030712] overflow-hidden border border-blue-500/40 shadow-lg shadow-blue-600/20 flex items-center justify-center shrink-0">
-          <img 
-            src="image.png" 
-            alt="Logo Qorvian" 
-            onerror="this.onerror=null; this.src='https://placehold.co/200x200/030712/38bdf8?text=Q';"
-            class="w-full h-full object-cover object-[50%_28%] scale-[2.1] transition-transform duration-300 group-hover:scale-[2.22]"
-          >
-        </div>
+<span class="flex items-center justify-center h-full text-2xl font-black italic bg-blue-600">Q</span>        </div>
         <div>
           <span class="text-xl font-extrabold tracking-tight text-white block leading-none">
-            Qorv<span class="text-sky-400">ian</span>
+            Q<span class="text-sky-400">cell</span>
           </span>
-          <span class="text-xs font-medium text-slate-400">Loja de smartphones</span>
+          <span class="text-xs font-medium text-slate-400">by Qorvian Labs</span>
         </div>
       </a>
 
@@ -108,22 +113,12 @@
       <!-- Ações do Cabeçalho -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button 
-          onclick="openWhatsappConfigModal()" 
+          onclick="openDirectStoreWhatsapp()" 
           class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-emerald-400 transition-colors"
-          title="Configurar número de WhatsApp da loja"
+          title="Como comprar"
         >
           <span class="w-2 h-2 rounded-full bg-[#25D366] animate-pulse"></span>
-          <span>WhatsApp</span>
-        </button>
-
-        <button 
-          onclick="openOwnerPanelModal()" 
-          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 border border-blue-500/30 text-xs font-bold text-blue-300 transition-colors"
-          title="Abrir Painel do Proprietário (Protegido por senha)"
-        >
-          <i data-lucide="shield-check" class="w-4 h-4 text-blue-400"></i>
-          <span class="hidden sm:inline">Painel do Proprietário</span>
-          <span class="sm:hidden">Admin</span>
+          <span>Como comprar</span>
         </button>
 
         <!-- Botão da Sacola -->
@@ -149,7 +144,7 @@
           id="searchInputMobile" 
           oninput="handleSearch(this.value)"
           onfocus="handleSearch(this.value)"
-          placeholder="Buscar smartphones na Qorvian..." 
+          placeholder="Buscar smartphones na Qcell..." 
           autocomplete="off"
           class="w-full bg-slate-900 border border-slate-800 focus:border-blue-500 rounded-xl pl-10 pr-9 py-2 text-sm text-white placeholder-slate-400 outline-none"
         >
@@ -169,62 +164,27 @@
       </div>
     </div>
   </header>
-
-  <!-- ========================================== -->
-  <!-- HERO BANNER                                -->
-  <!-- ========================================== -->
-  <section class="relative overflow-hidden border-b border-slate-800/70 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-semibold">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          <span>Tecnologia de Ponta • Garantia e Procedência</span>
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-          Tecnologia, potência e confiança em cada <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-sky-400">smartphone</span>.
-        </h1>
-        <p class="text-slate-400 text-sm sm:text-base max-w-xl leading-relaxed">
-          Aparelhos novos lacrados e seminovos revisados com garantia Qorvian e atendimento rápido pelo WhatsApp.
-        </p>
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#catalogo" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition-all">
-            Ver Catálogo
-          </a>
-          <button onclick="openDirectStoreWhatsapp()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-emerald-400 font-bold text-sm transition-all flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[#25D366]"></span>
-            <span>Falar no WhatsApp</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5">
-        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 shadow-2xl">
-          <img 
-            src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=700&q=80" 
-            alt="Destaque Qorvian"
-            onerror="this.onerror=null; this.src='https://placehold.co/600x360/0f172a/60a5fa?text=Qorvian+Smartphones';"
-            class="w-full h-56 object-cover rounded-2xl mb-4"
-          >
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="font-bold text-white text-lg">iPhone 16 Pro Max</h3>
-              <p class="text-xs text-slate-400">Titânio • Chip A18 Pro • Câmera 48MP</p>
-            </div>
-            <button onclick="openProductModal(1)" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors">
-              Configurar
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- FILTROS E CATÁLOGO DE SMARTPHONES          -->
-  <!-- ========================================== -->
-  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-    
-    <!-- Barra de Categorias: Todos / Lacrados / Seminovos -->
+<section class="spot">
+<div class="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 items-center">
+<div class="py-9 md:py-16">
+<p class="text-sky-300 uppercase font-bold text-xs tracking-[.22em]">Qcell • Smartphones</p>
+<h1 id="qcellHeroTitle" class="text-4xl lg:text-6xl tracking-tight font-extrabold mt-5 mb-4">Seu próximo<br><span class="text-sky-400">smartphone.</span></h1>
+<p id="qcellHeroText" class="text-slate-300 max-w-md">Compare modelos novos e seminovos, escolha a cor e a capacidade e tire suas dúvidas pelo WhatsApp.</p>
+<div class="flex gap-3 mt-7 flex-wrap text-sm font-bold">
+<a href="#catalogo" class="rounded-xl bg-blue-600 hover:bg-blue-500 px-5 py-3">Ver catálogo ↓</a>
+<button class="border border-slate-600 rounded-xl px-4 hover:bg-slate-800 py-3" onclick="openDirectStoreWhatsapp()">Como comprar</button></div>
+</div>
+<div>
+<div class="qcell-hero-media" id="qcellHeroMedia"><img src="iphone 17 pro max.jpg" alt="iPhone 17 Pro Max laranja" width="220" height="220"></div>
+<div class="flex flex-wrap items-center justify-center gap-3 pb-6">
+<div><strong id="qcellHeroName">iPhone 17 Pro Max</strong><p id="qcellHeroPrice" class="text-xs text-slate-300"></p></div>
+<button id="qcellHeroBuy" class="rounded-xl bg-blue-600 px-4 py-2 font-bold" hidden>Ver aparelho</button>
+</div></div></div></section>  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+<h2 class="text-2xl font-bold">Explore o catálogo</h2><p id="qcellStoreStatus" role="status"></p>
+<div class="qcell-ui qcell-grid qcell-filters">
+<label>Faixa de preço<select id="qcellPrice"><option value="">Todos os preços</option><option value="2500">Até R$ 2.500</option><option value="5000">Até R$ 5.000</option><option value="9000">Até R$ 9.000</option></select></label>
+<label>Capacidade<select id="qcellMemory"><option value="">Todas</option></select></label>
+</div><p class="text-sm text-slate-400">Imagens ilustrativas • Consulte o estoque e as condições de pagamento.</p>    <!-- Barra de Categorias: Todos / Lacrados / Seminovos -->
     <div class="flex flex-wrap items-center gap-2.5 pb-4 border-b border-slate-800/80" id="conditionFilters">
       <span class="text-xs font-semibold text-slate-400 mr-1">Categoria:</span>
       <button onclick="filterByCondition('Todos')" data-condition="Todos" class="condition-btn px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20 transition-all flex items-center gap-1.5">
@@ -262,7 +222,7 @@
       </div>
 
       <div class="flex items-center justify-between md:justify-end gap-3">
-        <span id="resultsCount" class="text-xs text-slate-400 font-medium">8 smartphones</span>
+        <span aria-live="polite" id="resultsCount" class="text-xs text-slate-400 font-medium"></span>
         <select 
           id="sortSelect" 
           onchange="handleSort(this.value)" 
@@ -292,423 +252,36 @@
 
   </main>
 
-  <!-- ========================================== -->
-  <!-- RODAPÉ                                     -->
-  <!-- ========================================== -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-10 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-[#030712] overflow-hidden border border-blue-500/40 flex items-center justify-center shrink-0">
-          <img 
-            src="image.png" 
-            alt="Logo Qorvian" 
-            onerror="this.onerror=null; this.src='https://placehold.co/200x200/030712/38bdf8?text=Q';"
-            class="w-full h-full object-cover object-[50%_28%] scale-[2.1]"
-          >
-        </div>
-        <div>
-          <span class="font-extrabold text-white text-sm block tracking-wider uppercase">QORVIAN</span>
-          <span class="text-xs text-slate-400">Soluções que constroem o amanhã • Atendimento via WhatsApp</span>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
-        <button onclick="openWhatsappConfigModal()" class="hover:text-emerald-400 transition-colors">
-          Configurar WhatsApp
-        </button>
-        <span>•</span>
-        <button onclick="openOwnerPanelModal()" class="hover:text-blue-400 transition-colors font-semibold">
-          Painel do Proprietário
-        </button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ========================================== -->
-  <!-- MODAL DE SENHA DO PAINEL DO PROPRIETÁRIO   -->
-  <!-- ========================================== -->
-  <div id="ownerAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div onclick="closeOwnerAuthModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
-    <div class="relative z-10 w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-blue-600/20 border border-blue-500/30 text-blue-400 flex items-center justify-center">
-            <i data-lucide="lock" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-lg font-extrabold text-white">Acesso Restrito</h3>
-            <p class="text-xs text-slate-400">Área exclusiva do proprietário da Qorvian</p>
-          </div>
-        </div>
-        <button onclick="closeOwnerAuthModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <form onsubmit="verifyOwnerPassword(event)" class="space-y-4">
-        <div>
-          <label for="ownerPasswordInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-            Senha do Proprietário
-          </label>
-          <div class="relative">
-            <input 
-              type="password" 
-              id="ownerPasswordInput" 
-              required
-              placeholder="Digite a senha de acesso..." 
-              class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl pl-4 pr-11 py-3 text-sm text-white outline-none transition-colors"
-            >
-            <button 
-              type="button" 
-              onclick="toggleOwnerPasswordVisibility()" 
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"
-              title="Mostrar/ocultar senha"
-            >
-              <i id="ownerPasswordEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
-            </button>
-          </div>
-          <p id="ownerAuthError" class="hidden text-xs text-rose-400 font-medium mt-1.5">
-            Senha incorreta. Tente novamente.
-          </p>
-          <p class="text-[11px] text-slate-400 mt-2">
-            Senha padrão inicial: <code class="text-blue-400 font-mono bg-blue-950/60 px-1.5 py-0.5 rounded">qorvian2026</code>
-          </p>
-        </div>
-
-        <div class="flex gap-3 pt-1">
-          <button type="button" onclick="closeOwnerAuthModal()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors">
-            Cancelar
-          </button>
-          <button type="submit" class="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs transition-colors shadow-lg shadow-blue-600/25 flex items-center justify-center gap-1.5">
-            <i data-lucide="unlock" class="w-4 h-4"></i>
-            <span>Entrar no Painel</span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================== -->
-  <!-- MODAL DO PAINEL DO PROPRIETÁRIO            -->
-  <!-- ========================================== -->
-  <div id="ownerPanelModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
-    <div onclick="closeOwnerPanelModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
-    <div class="relative z-10 w-full max-w-5xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-      
-      <!-- Cabeçalho do Painel -->
-      <div class="p-5 sm:p-6 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-blue-600/20 border border-blue-500/30 text-blue-400 flex items-center justify-center shrink-0">
-            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="text-lg sm:text-xl font-extrabold text-white">Painel do Proprietário</h3>
-              <span class="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 text-[10px] font-bold uppercase">Qorvian Admin</span>
-            </div>
-            <p class="text-xs text-slate-400">Cadastre novos smartphones com foto, preços, cores e gerencie o estoque da vitrine.</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="lockOwnerPanel()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 text-xs font-semibold transition-colors flex items-center gap-1.5" title="Bloquear painel e sair">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Bloquear</span>
-          </button>
-          <button onclick="closeOwnerPanelModal()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Corpo em Duas Colunas -->
-      <div class="overflow-y-auto p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7">
-        
-        <!-- Coluna Esquerda: Formulário de Cadastro de Novo Smartphone -->
-        <form id="ownerAddProductForm" onsubmit="handleOwnerAddProduct(event)" class="lg:col-span-7 space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-            <h4 class="text-sm font-bold uppercase tracking-wider text-blue-400 flex items-center gap-2">
-              <i id="ownerFormIcon" data-lucide="smartphone" class="w-4 h-4"></i>
-              <span id="ownerFormTitle">Adicionar Novo Smartphone</span>
-            </h4>
-            <div class="flex items-center gap-2">
-              <button 
-                type="button" 
-                id="ownerCancelEditBtn" 
-                onclick="cancelEditOwnerProduct()" 
-                class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold transition-colors"
-              >
-                Cancelar edição
-              </button>
-              <span class="text-[11px] text-slate-400">* Campos obrigatórios</span>
-            </div>
-          </div>
-
-          <!-- Upload de Foto / URL da Foto -->
-          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
-              Foto do Smartphone *
-            </label>
-            <div class="flex flex-col sm:flex-row items-center gap-4">
-              <div class="w-full sm:w-32 h-32 rounded-2xl bg-slate-900 border-2 border-dashed border-slate-700 overflow-hidden flex items-center justify-center shrink-0 relative">
-                <img id="ownerPhotoPreview" src="" alt="Preview" class="hidden w-full h-full object-cover">
-                <div id="ownerPhotoPlaceholder" class="text-center p-2 text-slate-500">
-                  <i data-lucide="image-plus" class="w-7 h-7 mx-auto mb-1 text-blue-400"></i>
-                  <span class="block text-[10px] font-medium">Sem foto</span>
-                </div>
-              </div>
-
-              <div class="flex-1 w-full space-y-2.5">
-                <label class="cursor-pointer w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20">
-                  <i data-lucide="upload" class="w-4 h-4"></i>
-                  <span>Escolher Foto do Celular / Computador</span>
-                  <input type="file" id="ownerPhotoFile" accept="image/*" onchange="handleOwnerPhotoUpload(event)" class="hidden">
-                </label>
-
-                <input 
-                  type="url" 
-                  id="ownerPhotoUrl" 
-                  oninput="handleOwnerPhotoUrlInput(this.value)"
-                  placeholder="Ou cole o link (URL) de uma imagem..." 
-                  class="w-full bg-slate-900 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none"
-                >
-              </div>
-            </div>
-          </div>
-
-          <!-- Nome, Marca e Categoria -->
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3.5">
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Nome do Modelo *</label>
-              <input type="text" id="ownerModelName" required placeholder="Ex: iPhone 16 Pro 256GB" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Marca *</label>
-              <select id="ownerBrand" onchange="toggleOwnerBatteryHealthField()" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
-                <option value="Apple">Apple</option>
-                <option value="Samsung">Samsung</option>
-                <option value="Xiaomi">Xiaomi</option>
-                <option value="Motorola">Motorola</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Categoria *</label>
-              <select id="ownerCondition" onchange="handleOwnerConditionChange()" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
-                <option value="Lacrado">Lacrado</option>
-                <option value="Seminovo">Seminovo</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Saúde da Bateria (Exclusivo Apple) -->
-          <!-- Saúde da Bateria (Exclusivo Apple Seminovo) -->
-          <div id="ownerBatteryHealthWrapper" class="hidden bg-slate-950/70 border border-emerald-500/25 rounded-2xl p-3.5 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <label for="ownerBatteryHealth" class="block text-xs font-semibold text-slate-200 flex items-center gap-1.5">
-                <i data-lucide="battery-charging" class="w-3.5 h-3.5 text-emerald-400"></i>
-                <span>Saúde da Bateria Apple (%)</span>
-              </label>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold">Apple Seminovo</span>
-            </div>
-            <div class="relative">
-              <input 
-                type="number" 
-                id="ownerBatteryHealth" 
-                min="1" 
-                max="100" 
-                placeholder="Ex: 92" 
-                class="w-full bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded-xl pl-3.5 pr-9 py-2 text-sm text-white font-semibold outline-none"
-              >
-              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
-            </div>
-            <p class="text-[11px] text-slate-400">Obrigatório apenas para iPhones seminovos. Quando o aparelho for lacrado, este campo não é necessário.</p>
-          </div>
-
-          <!-- IMEI do Aparelho (Controle Interno do Proprietário) -->
-          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <label for="ownerImei" class="block text-xs font-semibold text-slate-200 flex items-center gap-1.5">
-                <i data-lucide="hash" class="w-3.5 h-3.5 text-blue-400"></i>
-                <span>IMEI do Aparelho (15 dígitos)</span>
-              </label>
-              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-semibold">Visível apenas no painel</span>
-            </div>
-            <input 
-              type="text" 
-              id="ownerImei" 
-              inputmode="numeric"
-              maxlength="15"
-              oninput="this.value = this.value.replace(/\D/g, '').slice(0, 15)"
-              placeholder="Ex: 356938035643809" 
-              class="w-full bg-slate-900 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-sm text-white font-mono tracking-wider outline-none"
-            >
-            <p class="text-[11px] text-slate-400">Digite *#06# no aparelho para consultar o IMEI. Esse dado fica protegido no controle interno da loja.</p>
-          </div>
-
-          <!-- Preço à Vista e Preço Antigo -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Preço à Vista (R$) *</label>
-              <input type="number" step="0.01" min="1" id="ownerPrice" required placeholder="Ex: 7499.00" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Preço Antigo (R$)</label>
-              <input type="number" step="0.01" min="0" id="ownerOldPrice" placeholder="Opcional (riscado)" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-            </div>
-          </div>
-
-          <!-- Especificações Técnicas -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Tela</label>
-              <input type="text" id="ownerScreen" placeholder='Ex: 6.7" OLED 120Hz' class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Câmera</label>
-              <input type="text" id="ownerCamera" placeholder="Ex: 48MP ProRAW" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Processador / Chip</label>
-              <input type="text" id="ownerChip" placeholder="Ex: A18 Pro" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
-            </div>
-          </div>
-
-          <!-- Armazenamentos e Cores -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Capacidades (separadas por vírgula)</label>
-              <input type="text" id="ownerStorages" value="128GB, 256GB, 512GB" placeholder="Ex: 128GB, 256GB" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Cores disponíveis (separadas por vírgula)</label>
-              <input type="text" id="ownerColors" value="Preto Titânio, Branco, Azul" placeholder="Ex: Preto, Prata, Azul" class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
-            </div>
-          </div>
-
-          <!-- Descrição -->
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Descrição do Aparelho</label>
-            <textarea id="ownerDescription" rows="2" placeholder="Detalhes do smartphone, garantia, acessórios inclusos..." class="w-full bg-slate-950 border border-slate-800 focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none resize-none"></textarea>
-          </div>
-
-          <div class="flex gap-3">
-            <button 
-              type="button" 
-              id="ownerCancelEditBottomBtn" 
-              onclick="cancelEditOwnerProduct()" 
-              class="hidden px-4 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition-all"
-            >
-              Cancelar
-            </button>
-            <button type="submit" id="ownerSubmitProductBtn" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white font-extrabold text-sm shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 active:scale-95">
-              <i id="ownerSubmitBtnIcon" data-lucide="plus-circle" class="w-5 h-5"></i>
-              <span id="ownerSubmitBtnText">Publicar Smartphone na Loja</span>
-            </button>
-          </div>
-        </form>
-
-        <!-- Coluna Direita: Lista de Aparelhos e Senha -->
-        <div class="lg:col-span-5 flex flex-col justify-between bg-slate-950/60 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-              <h4 class="text-sm font-bold uppercase tracking-wider text-slate-200">
-                Catálogo Ativo (<span id="ownerTotalProductsCount">0</span>)
-              </h4>
-              <button type="button" onclick="resetCatalogToDefault()" class="text-[11px] text-slate-400 hover:text-amber-400 underline transition-colors">
-                Restaurar padrão
-              </button>
-            </div>
-
-            <div id="ownerProductList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
-              <!-- Itens renderizados via JS -->
-            </div>
-          </div>
-
-          <!-- Alterar Senha do Proprietário -->
-          <div class="pt-3 border-t border-slate-800 space-y-2">
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-              <i data-lucide="key-round" class="w-3.5 h-3.5 text-blue-400"></i>
-              <span>Alterar Senha de Acesso</span>
-            </label>
-            <div class="flex gap-2">
-              <input 
-                type="password" 
-                id="newOwnerPasswordInput" 
-                placeholder="Nova senha (mín. 4 caracteres)" 
-                class="flex-1 bg-slate-900 border border-slate-800 focus:border-blue-500 rounded-xl px-3 py-2 text-xs text-white outline-none"
-              >
-              <button 
-                type="button" 
-                onclick="changeOwnerPassword()" 
-                class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors shrink-0"
-              >
-                Salvar
-              </button>
-            </div>
-          </div>
-
-          <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-400 flex items-center gap-2">
-            <i data-lucide="info" class="w-4 h-4 text-blue-400 shrink-0"></i>
-            <span>Os smartphones adicionados ficam salvos no seu navegador e aparecem imediatamente na vitrine.</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================== -->
-  <!-- MODAL DE CONFIGURAÇÃO DO WHATSAPP DA LOJA  -->
-  <!-- ========================================== -->
-  <div id="whatsappConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div onclick="closeWhatsappConfigModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
-    <div class="relative z-10 w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center">
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
-          </div>
-          <div>
-            <h3 class="text-lg font-bold text-white">WhatsApp da Qorvian</h3>
-            <p class="text-xs text-slate-400">Altere o número de destino dos pedidos</p>
-          </div>
-        </div>
-        <button onclick="closeWhatsappConfigModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="space-y-2">
-        <label for="whatsappNumberInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
-          Número com Código do País + DDD (somente números)
-        </label>
-        <input 
-          type="tel" 
-          id="whatsappNumberInput" 
-          placeholder="Ex: 5586999999999" 
-          class="w-full bg-slate-950 border border-slate-800 focus:border-[#25D366] rounded-xl px-4 py-3 text-sm text-white font-mono outline-none"
-        >
-        <p class="text-[11px] text-slate-400">Padrão Teresina/PI: <code class="text-emerald-400">5586999999999</code> (55 + DDD 86 + número).</p>
-      </div>
-
-      <div class="flex gap-3 pt-1">
-        <button onclick="closeWhatsappConfigModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors">
-          Cancelar
-        </button>
-        <button onclick="saveWhatsappNumber()" class="flex-1 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-extrabold text-xs transition-colors shadow-lg shadow-[#25D366]/20">
-          Salvar Número
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================== -->
+<dialog id="zoom" class="m-auto bg-slate-950 text-white rounded-xl backdrop:bg-black/80" onclick="this.close()"><button class="block p-3">Fechar ×</button><img class="max-h-[75vh] max-w-[90vw]" alt="Imagem ampliada do aparelho"></dialog>
+<footer id="como-comprar" class="max-w-7xl mx-auto px-5 py-12 text-slate-300 text-sm">
+<h2 class="text-white text-2xl font-bold">Antes de comprar</h2>
+<details><summary>Como faço meu pedido?</summary>Escolha o modelo, a cor e a capacidade. Envie sua seleção pelo WhatsApp para confirmar o estoque e o preço final. A sacola não reserva aparelhos.</details>
+<details><summary>Posso receber em casa ou retirar?</summary>Informe sua cidade e CEP no atendimento para consultar opções de retirada, frete e prazo.</details>
+<details><summary>Como conferir um seminovo?</summary>Peça fotos da unidade, detalhes sobre marcas de uso, bateria, acessórios e as condições de garantia antes do pagamento.</details>
+<details><summary>Como funciona o parcelamento?</summary>Os valores em 12 vezes são simulações. Confirme juros, preço total e condições de pagamento com a loja.</details>
+<div class="flex justify-between mt-8 items-center"><strong>Qcell by Qorvian Labs</strong><button class="text-emerald-400 font-bold" onclick="if(qcellOnline) qcellEl('catalogo').scrollIntoView(); else openDirectStoreWhatsapp()">Ver catálogo ↑</button></div>
+<div class="flex gap-4 mt-4"><a id="qcellInstagram" hidden>Instagram</a><a href="admin.html">Painel da equipe</a></div></footer>
+<dialog id="qcellCheckout" class="qcell-ui qcell-dialog">
+  <div class="qcell-inline"><h2>Pedir pelo WhatsApp</h2><form method="dialog"><button aria-label="Fechar pedido">×</button></form></div>
+  <p id="qcellCheckoutStatus" role="status"></p>
+  <form id="qcellCheckoutForm">
+    <label>Nome<input name="customer" autocomplete="name" required maxlength="100"></label>
+    <label>Cidade<input name="city" autocomplete="address-level2" required maxlength="100"></label>
+    <label>Vendedor<select name="seller" id="qcellSeller"><option value="">Próximo vendedor disponível</option></select></label>
+    <img id="qcellSellerPhoto" width="52" height="52" class="rounded-xl" alt="" hidden>
+    <label>Cupom<input name="coupon" id="qcellCoupon" maxlength="32" autocomplete="off"></label>
+    <div class="qcell-actions"><button type="button" id="qcellApplyCoupon">Recalcular</button><button class="primary" id="qcellSend">Registrar pedido</button></div>
+  </form>
+  <a id="qcellOpenWhatsapp" class="qcell-button" target="_blank" rel="noopener noreferrer" hidden>Abrir conversa no WhatsApp</a>
+</dialog>
+<dialog id="pending" class="bg-slate-900 text-white rounded-2xl p-6 max-w-sm m-auto backdrop:bg-black/70"><h2 class="font-bold">Atendimento ainda não configurado</h2><p class="text-sm my-3">Nenhuma mensagem foi enviada. Você pode copiar a consulta abaixo.</p><textarea readonly class="bg-slate-950 p-3 w-full text-sm" rows="7" onclick="this.select()"></textarea><form method="dialog"><button class="mt-3 bg-blue-600 rounded-lg p-2">Fechar</button></form></dialog>  <!-- ========================================== -->
   <!-- MODAL DE DETALHES DO PRODUTO               -->
   <!-- ========================================== -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+  <div role="dialog" aria-labelledby="modalTitle" id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
     <div onclick="closeProductModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity"></div>
 
     <div class="relative z-10 w-full max-w-3xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-20 p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
+      <button aria-label="Fechar detalhes" onclick="closeProductModal()" class="absolute top-4 right-4 z-20 p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
@@ -720,9 +293,9 @@
             <span id="modalTagBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold"></span>
           </div>
           <div class="my-auto py-4 flex items-center justify-center">
-            <img id="modalImage" src="" alt="" class="w-full h-56 object-cover rounded-xl shadow-lg">
+            <img title="Clique para ampliar" onclick="document.querySelector('#zoom img').src=this.src;document.querySelector('#zoom').showModal()" style="cursor:zoom-in" id="modalImage" src="" alt="" class="w-full h-56 object-cover rounded-xl shadow-lg">
           </div>
-          <div id="modalConditionNote" class="text-center text-xs text-slate-400 pt-2 border-t border-slate-800/60">
+          <div class="qcell-gallery" id="qcellGallery"></div><p class="text-xs text-slate-300 mb-2" id="qcellWarranty"></p><a id="qcellShare" class="text-xs text-sky-300 mb-2">Ver link do aparelho</a><div id="modalConditionNote" class="text-center text-xs text-slate-400 pt-2 border-t border-slate-800/60">
             Qorvian • Produto lacrado • Nota Fiscal
           </div>
         </div>
@@ -789,7 +362,7 @@
               <button 
                 id="modalWhatsappBtn"
                 onclick="orderConfiguredProductOnWhatsapp()"
-                class="flex-1 px-5 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-extrabold text-sm shadow-lg shadow-[#25D366]/25 transition-all flex items-center justify-center gap-2 active:scale-95"
+                class="flex-1 px-5 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm shadow-lg shadow-[#25D366]/25 transition-all flex items-center justify-center gap-2 active:scale-95"
               >
                 <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
                 <span>Pedir no WhatsApp</span>
@@ -827,7 +400,7 @@
             <p id="cartDrawerSubtitle" class="text-xs text-slate-400">0 itens selecionados</p>
           </div>
         </div>
-        <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
+        <button aria-label="Fechar sacola" onclick="toggleCartDrawer(false)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -865,7 +438,7 @@
   <!-- ========================================== -->
   <!-- NOTIFICAÇÃO TOAST FLUTUANTE                -->
   <!-- ========================================== -->
-  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+  <div role="status" style="z-index:100" id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
       <div id="toastIcon" class="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
         <i data-lucide="check" class="w-4 h-4"></i>
@@ -878,235 +451,52 @@
   <!-- LÓGICA JAVASCRIPT DA LOJA                  -->
   <!-- ========================================== -->
   <script>
-    // Número de WhatsApp da loja Qorvian
-    let STORE_WHATSAPP = localStorage.getItem('qorvian_whatsapp_v1') || "5586999999999";
+    let productsData = location.protocol!=="file:" ? [] : catalog.products.filter(p=>p.stock!==0 && !p.hidden);
+    function canAdd(id,amount=1){
+      const product=productsData.find(p=>p.id===id);
+      const used=cart.reduce((n,item)=>n+(item.id===id?item.quantity:0),0);
+      if(product && (product.stock==null || used+amount<=product.stock)) return true;
+      showToast('Limite de estoque atingido para este modelo.');
+      return false;
+    }
+    const STORE_WHATSAPP = location.protocol==="file:" ? catalog.whatsapp : "";
+    const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    function matches(p, value) {
+      const fields = [p.name,p.brand,p.condition,p.chip,p.camera,...p.storages.map(s=>s.size),...p.colors.map(c=>c.name)];
+      const text = normalize(fields.join(' '));
+      return normalize(value.trim()).split(/\s+/).every(word=>text.includes(word));
+    }
 
-    const WHATSAPP_ICON_SVG = `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>`;
+    function restoreCart(){
+      try {
+        const saved = JSON.parse(localStorage.getItem('qorvian_bag') || '[]');
+        const used=new Map();
+        return saved.flatMap(({id,color,storage,quantity})=>{
+          const p = productsData.find(p=>p.id===id);
+          const option = p?.storages.find(s=>s.size===storage);
+          if(!option || !p.colors.some(c=>c.name===color) || !Number.isSafeInteger(quantity) || quantity<1) return [];
+          const unitPrice=qcellPrice(p,color,option);
+          if(!Number.isFinite(unitPrice)) return [];
+          const previous=used.get(id)||0;
+          if(p.stock!=null) quantity=Math.min(quantity,p.stock-previous);
+          if(quantity<=0) return [];
+          used.set(id,previous+quantity);
+          return [{...p,key:[id,p.condition,color,storage].join('-'),color,storage,quantity,unitPrice}];
+        });
+      } catch { return []; }
+    }
+    function persistCart(){
+      try {
+        localStorage.setItem('qorvian_bag',JSON.stringify(cart.map(({id,color,storage,quantity})=>({id,color,storage,quantity}))));
+      } catch { showToast('A sacola ficará disponível apenas nesta página.'); }
+    }
+    document.addEventListener('keydown',event=>{
+      if(event.key!=='Escape'||document.querySelector('dialog[open]'))return;
+      closeSearchDropdowns();
+      toggleCartDrawer(false);
+      closeProductModal();
+    });
 
-    const defaultProductsData = [
-      {
-        id: 1,
-        name: "iPhone 16 Pro Max",
-        brand: "Apple",
-        condition: "Lacrado",
-        basePrice: 9899.00,
-        oldPrice: 10999.00,
-        discountBadge: "10% OFF",
-        isNew: true,
-        screen: "6.9\" Super Retina XDR",
-        camera: "48MP Fusion Pro",
-        chip: "A18 Pro",
-        defaultStorage: "256GB",
-        image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=80",
-        fallbackImage: "https://placehold.co/600x450/1e1b4b/818cf8?text=iPhone+16+Pro+Max",
-        description: "Estrutura em titânio grau 5, Controle da Câmera dedicado, gravação Dolby Vision 4K a 120 qps e o chip A18 Pro ultrarrápido.",
-        colors: [
-          { name: "Titânio Deserto", hex: "#bfa48f" },
-          { name: "Titânio Preto", hex: "#27272a" },
-          { name: "Titânio Natural", hex: "#9ca3af" }
-        ],
-        storages: [
-          { size: "256GB", priceModifier: 0 },
-          { size: "512GB", priceModifier: 1200 },
-          { size: "1TB", priceModifier: 2500 }
-        ]
-      },
-      {
-        id: 2,
-        name: "Galaxy S25 Ultra",
-        brand: "Samsung",
-        condition: "Lacrado",
-        basePrice: 8499.00,
-        oldPrice: 9499.00,
-        discountBadge: "LANÇAMENTO",
-        isNew: true,
-        screen: "6.8\" Dynamic AMOLED 2X",
-        camera: "200MP Quad Tele",
-        chip: "Snapdragon 8 Elite",
-        defaultStorage: "256GB",
-        image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=600&q=80",
-        fallbackImage: "https://placehold.co/600x450/1e1b4b/818cf8?text=Galaxy+S25+Ultra",
-        description: "O ápice da produtividade com S Pen integrada, Galaxy AI avançada, corpo em titânio e sistema de câmeras de 200MP com zoom espacial.",
-        colors: [
-          { name: "Titânio Azul", hex: "#475569" },
-          { name: "Titânio Cinza", hex: "#71717a" },
-          { name: "Titânio Preto", hex: "#18181b" }
-        ],
-        storages: [
-          { size: "256GB", priceModifier: 0 },
-          { size: "512GB", priceModifier: 900 },
-          { size: "1TB", priceModifier: 2100 }
-        ]
-      },
-      {
-        id: 3,
-        name: "Xiaomi 15 Pro",
-        brand: "Xiaomi",
-        condition: "Lacrado",
-        basePrice: 5799.00,
-        oldPrice: 6499.00,
-        discountBadge: "11% OFF",
-        isNew: true,
-        screen: "6.73\" LTPO AMOLED 120Hz",
-        camera: "50MP Leica Summilux",
-        chip: "Snapdragon 8 Elite",
-        defaultStorage: "512GB",
-        image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80",
-        fallbackImage: "https://placehold.co/600x450/1e1b4b/818cf8?text=Xiaomi+15+Pro",
-        description: "Co-desenvolvido com a Leica para fotografia profissional, bateria de silício-carbono de alta densidade e carregamento HyperCharge de 90W.",
-        colors: [
-          { name: "Verde Esmeralda", hex: "#065f46" },
-          { name: "Prata Líquido", hex: "#cbd5e1" },
-          { name: "Preto Obsidiana", hex: "#0f172a" }
-        ],
-        storages: [
-          { size: "256GB", priceModifier: -400 },
-          { size: "512GB", priceModifier: 0 },
-          { size: "1TB", priceModifier: 1100 }
-        ]
-      },
-      {
-        id: 4,
-        name: "Motorola Edge 50 Ultra",
-        brand: "Motorola",
-        condition: "Seminovo",
-        basePrice: 3899.00,
-        oldPrice: 5299.00,
-        discountBadge: "IMPECÁVEL",
-        isNew: false,
-        screen: "6.7\" pOLED 144Hz",
-        camera: "50MP + 64MP Periscópio",
-        chip: "Snapdragon 8s Gen 3",
-        defaultStorage: "512GB",
-        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
-        fallbackImage: "https://placehold.co/600x450/1e1b4b/818cf8?text=Motorola+Edge+50+Ultra",
-        description: "Seminovo revisado em estado de novo, bateria 100%, acabamento em madeira natural e carregamento TurboPower de 125W.",
-        colors: [
-          { name: "Nordic Wood", hex: "#85583f" },
-          { name: "Peach Fuzz", hex: "#f4a28c" },
-          { name: "Forest Grey", hex: "#334155" }
-        ],
-        storages: [
-          { size: "256GB", priceModifier: -350 },
-          { size: "512GB", priceModifier: 0 }
-        ]
-      },
-      {
-        id: 5,
-        name: "iPhone 16",
-        brand: "Apple",
-        condition: "Lacrado",
-        basePrice: 6799.00,
-        oldPrice: 7499.00,
-        discountBadge: "9% OFF",
-        isNew: true,
-        screen: "6.1\" Super Retina XDR",
-        camera: "48MP Dual Fusion",
-        chip: "Apple A18",
-        defaultStorage: "128GB",
-        image: "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=600&q=80",
-        fallbackImage: "https://placehold.co/600x450/1e1b4b/818cf8?text=iPhone+16",
-        description: "Equipado com o novo chip A18, Botão de Ação personalizável, Controle da Câmera e cores vibrantes com vidro traseiro infundido.",
-        colors: [
-          { name: "Ultramarino", hex: "#3b82f6" },
-          { name: "Verde-Acinzentado", hex: "#2dd4bf" },
-          { name: "Rosa", hex: "#f472b6" },
-          { name: "Preto", hex: "#1e293b" }
-        ],
-        storages: [
-          { size: "128GB", priceModifier: 0 },
-          { size: "256GB", priceModifier: 800 },
-          { size: "512GB", priceModifier: 1800 }
-        ]
-      },
-      {
-        id: 6,
-        name: "Galaxy Z Flip 6",
-        brand: "Samsung",
-        condition: "Seminovo",
-        basePrice: 4499.00,
-        oldPrice: 6799.00,
-        discountBadge: "SEMINOVO VIP",
-        isNew: false,
-        screen: "6.7\" Dobrável AMOLED",
-        camera: "50MP FlexCam AI",
-        chip: "Snapdragon 8 Gen 3",
-        defaultStorage: "256GB",
-        image: "https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?auto=format&fit=crop&w=600&q=80",
-        fallbackImage: "https://placehold.co/600x450/1e1b4b/818cf8?text=Galaxy+Z+Flip+6",
-        description: "Aparelho seminovo sem marcas de uso, tela dobrável intacta, FlexWindow inteligente e garantia Qorvian de procedência.",
-        colors: [
-          { name: "Azul", hex: "#60a5fa" },
-          { name: "Menta", hex: "#6ee7b7" },
-          { name: "Cinza", hex: "#64748b" }
-        ],
-        storages: [
-          { size: "256GB", priceModifier: 0 },
-          { size: "512GB", priceModifier: 700 }
-        ]
-      },
-      {
-        id: 7,
-        name: "Redmi Note 14 Pro+ 5G",
-        brand: "Xiaomi",
-        condition: "Lacrado",
-        basePrice: 2699.00,
-        oldPrice: 3199.00,
-        discountBadge: "CUSTO-BENEFÍCIO",
-        isNew: true,
-        screen: "6.67\" AMOLED 1.5K",
-        camera: "200MP OIS Pro",
-        chip: "Snapdragon 7s Gen 3",
-        defaultStorage: "256GB",
-        image: "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=600&q=80",
-        fallbackImage: "https://placehold.co/600x450/1e1b4b/818cf8?text=Redmi+Note+14+Pro+",
-        description: "Resistência IP68 contra água e poeira, câmera principal de 200MP com estabilização óptica e carregamento ultrarrápido de 120W.",
-        colors: [
-          { name: "Lavanda", hex: "#a78bfa" },
-          { name: "Azul Glacial", hex: "#38bdf8" },
-          { name: "Preto Meia-Noite", hex: "#18181b" }
-        ],
-        storages: [
-          { size: "256GB", priceModifier: 0 },
-          { size: "512GB", priceModifier: 400 }
-        ]
-      },
-      {
-        id: 8,
-        name: "Motorola Razr 50 Ultra",
-        brand: "Motorola",
-        condition: "Seminovo",
-        basePrice: 4199.00,
-        oldPrice: 5999.00,
-        discountBadge: "SEMINOVO VIP",
-        isNew: false,
-        screen: "6.9\" LTPO + 4.0\" Externa",
-        camera: "50MP + 50MP Telefoto",
-        chip: "Snapdragon 8s Gen 3",
-        defaultStorage: "512GB",
-        image: "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=600&q=80",
-        fallbackImage: "https://placehold.co/600x450/1e1b4b/818cf8?text=Motorola+Razr+50+Ultra",
-        description: "Seminovo certificado pela equipe técnica Qorvian, tela externa de 4.0 polegadas impecável e acabamento premium em couro vegano.",
-        colors: [
-          { name: "Midnight Blue", hex: "#1e3a8a" },
-          { name: "Spring Green", hex: "#10b981" },
-          { name: "Hot Pink", hex: "#ec4899" }
-        ],
-        storages: [
-          { size: "256GB", priceModifier: -400 },
-          { size: "512GB", priceModifier: 0 }
-        ]
-      }
-    ];
-
-    const STORAGE_KEY_PRODUCTS = 'qorvian_catalog_v2';
-    const STORAGE_KEY_OWNER_PASS = 'qorvian_owner_pass_v1';
-    let isOwnerAuthenticated = false;
-    let productsData = loadStoredProducts();
-    let ownerUploadedImageDataUrl = '';
-    let editingOwnerProductId = null;
-
-    // Estado de Filtros, Carrinho e Modal
     let currentBrand = 'Todas';
     let currentCondition = 'Todos';
     let currentSearch = '';
@@ -1117,79 +507,33 @@
     let selectedColorIndex = 0;
     let selectedStorageIndex = 0;
 
-    function getOwnerPassword() {
-      return localStorage.getItem(STORAGE_KEY_OWNER_PASS) || 'qorvian2026';
+    function escapeHtml(text){
+      return String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
     }
-
-    function loadStoredProducts() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {
-        console.warn('Erro ao ler catálogo salvo:', e);
-      }
-      return JSON.parse(JSON.stringify(defaultProductsData));
-    }
-
-    function saveStoredProducts() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(productsData));
-      } catch (e) {
-        showToast('Atenção: limite de armazenamento do navegador atingido.');
-      }
-    }
-
     function formatCurrency(value) {
       return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
     function openWhatsappWithMessage(message) {
       const cleanNumber = STORE_WHATSAPP.replace(/\D/g, '');
+
+      if(!/^55[0-9]{10,11}$/.test(cleanNumber)){
+        const pending=document.querySelector('#pending');
+        pending.querySelector('textarea').value=message;
+        pending.showModal();
+        return;
+      }
       const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
       showToast('Abrindo WhatsApp da Qorvian...');
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     function openDirectStoreWhatsapp() {
+      if(qcellOnline){qcellEl("como-comprar").scrollIntoView();return;}
       const msg = "Olá, *Qorvian*! Vim pelo site oficial e gostaria de tirar dúvidas sobre os smartphones disponíveis.";
       openWhatsappWithMessage(msg);
     }
 
-    function orderProductDirectlyOnWhatsapp(productId, event) {
-      if (event) event.stopPropagation();
-      const product = productsData.find(p => p.id === productId);
-      if (!product) return;
-
-      const defaultColor = product.colors[0]?.name || 'Padrão';
-      const defaultStorage = product.defaultStorage || product.storages[0]?.size || '';
-      const conditionLabel = product.condition || 'Lacrado';
-      const installmentValue = formatCurrency(product.basePrice / 12);
-      const batteryLine = (product.brand === 'Apple' && conditionLabel === 'Seminovo' && product.batteryHealth)
-        ? `🔋 *Saúde da Bateria:* ${product.batteryHealth}%`
-        : null;
-
-      const message = [
-        `Olá, *Qorvian*! Tenho interesse neste smartphone do site:`,
-        ``,
-        `📱 *Modelo:* ${product.name} (${product.brand})`,
-        `🏷️ *Categoria:* ${conditionLabel}`,
-        batteryLine,
-        `💾 *Capacidade:* ${defaultStorage}`,
-        `🎨 *Cor:* ${defaultColor}`,
-        `💰 *Valor à vista:* ${formatCurrency(product.basePrice)} (ou 12x de ${installmentValue})`,
-        ``,
-        `Está disponível para entrega/retirada?`
-      ].filter(line => line !== null).join('\n');
-
-      openWhatsappWithMessage(message);
-    }
-
-    // ==========================================
-    // RENDERIZAÇÃO DO CATÁLOGO
-    // ==========================================
     function renderProducts() {
       const grid = document.getElementById('productsGrid');
       const emptyState = document.getElementById('emptyState');
@@ -1199,13 +543,8 @@
         const productCondition = p.condition || 'Lacrado';
         const matchesCondition = currentCondition === 'Todos' || productCondition === currentCondition;
         const matchesBrand = currentBrand === 'Todas' || p.brand === currentBrand;
-        const query = currentSearch.toLowerCase().trim();
-        const matchesSearch = !query || 
-          p.name.toLowerCase().includes(query) || 
-          p.brand.toLowerCase().includes(query) ||
-          productCondition.toLowerCase().includes(query) ||
-          p.chip.toLowerCase().includes(query);
-        return matchesCondition && matchesBrand && matchesSearch;
+        const matchesSearch = matches(p,currentSearch);
+        return matchesCondition && matchesBrand && matchesSearch && qcellFiltersMatch(p);
       });
 
       if (currentSort === 'price-asc') {
@@ -1219,13 +558,13 @@
       if (filtered.length === 0) {
         grid.innerHTML = '';
         emptyState.classList.remove('hidden');
-        lucide.createIcons();
+        window.lucide?.createIcons();
         return;
       }
 
       emptyState.classList.add('hidden');
       grid.innerHTML = filtered.map(product => {
-        const installment = formatCurrency(product.basePrice / 12);
+        const installment = formatCurrency(product.basePrice / (product.installments||12));
         const conditionLabel = product.condition || 'Lacrado';
         const conditionBadgeClass = conditionLabel === 'Seminovo'
           ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
@@ -1236,7 +575,7 @@
           : `<span class="text-xs text-transparent select-none">-</span>`;
 
         const badgeHtml = product.discountBadge
-          ? `<span class="px-2.5 py-1 rounded-lg bg-blue-600/90 text-white text-[10px] font-extrabold uppercase tracking-wider shadow">${product.discountBadge}</span>`
+          ? `<span class="px-2.5 py-1 rounded-lg bg-blue-600/90 text-white text-[10px] font-extrabold uppercase tracking-wider shadow">${escapeHtml(product.discountBadge)}</span>`
           : '';
 
         const batteryTagHtml = (product.brand === 'Apple' && conditionLabel === 'Seminovo' && product.batteryHealth)
@@ -1255,14 +594,14 @@
               <!-- Imagem e Selos -->
               <div class="relative h-52 bg-slate-950 overflow-hidden">
                 <img 
-                  src="${product.image}" 
-                  alt="${product.name}" 
-                  onerror="this.onerror=null; this.src='${product.fallbackImage}';"
+                  loading="lazy" src="${escapeHtml(product.image)}" 
+                  alt="${escapeHtml(product.name)}" 
+                  onerror="this.onerror=null;this.src='telefone.svg'"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 >
                 <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                   <span class="px-2.5 py-1 rounded-lg bg-slate-950/80 backdrop-blur-md border border-slate-800 text-slate-200 text-[10px] font-bold uppercase">
-                    ${product.brand}
+                    ${escapeHtml(product.brand)}
                   </span>
                   ${badgeHtml}
                 </div>
@@ -1277,22 +616,22 @@
               <div class="p-5 space-y-3">
                 <div>
                   <h3 class="text-base font-extrabold text-white group-hover:text-blue-400 transition-colors line-clamp-1">
-                    ${product.name}
+                    ${escapeHtml(product.name)}
                   </h3>
                   <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
-                    ${product.description}
+                    ${escapeHtml(product.description)}
                   </p>
                 </div>
 
                 <!-- Tags Técnicas -->
                 <div class="flex flex-wrap gap-1.5 pt-1">
                   <span class="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-[11px] text-slate-300 font-medium">
-                    ${product.defaultStorage}
+                    ${escapeHtml(product.defaultStorage)}
                   </span>
                   <span class="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-[11px] text-slate-300 font-medium">
-                    ${product.camera}
+                    ${escapeHtml(product.camera)}
                   </span>
-                  ${batteryTagHtml}
+                  ${batteryTagHtml}${product.stock==null ? "" : `<span class="text-xs text-sky-300">${product.stock} em estoque</span>`}
                 </div>
               </div>
             </div>
@@ -1305,16 +644,15 @@
                   <span class="text-xl font-extrabold text-white">${formatCurrency(product.basePrice)}</span>
                   <span class="text-[11px] text-emerald-400 font-semibold">à vista</span>
                 </div>
-                <span class="block text-[11px] text-slate-400">ou 12x de ${installment} sem juros</span>
+                <span class="block text-[11px] text-slate-400">ou ${product.installments||12}x de ${installment} (simulação)</span>
               </div>
 
               <div class="flex gap-2">
                 <button 
-                  onclick="orderProductDirectlyOnWhatsapp(${product.id}, event)"
+                  onclick="event.stopPropagation();openProductModal(${product.id})"
                   class="flex-1 py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-extrabold text-xs transition-all flex items-center justify-center gap-1.5 shadow-lg shadow-[#25D366]/15 active:scale-95"
                 >
-                  ${WHATSAPP_ICON_SVG}
-                  <span>Comprar via WhatsApp</span>
+                  <span>Escolher cor e capacidade →</span>
                 </button>
               </div>
             </div>
@@ -1322,7 +660,7 @@
         `;
       }).join('');
 
-      lucide.createIcons();
+      window.lucide?.createIcons();
     }
 
     function filterByCondition(condition) {
@@ -1394,17 +732,11 @@
         return;
       }
 
-      const matches = productsData.filter(p =>
-        p.name.toLowerCase().includes(query) ||
-        p.brand.toLowerCase().includes(query) ||
-        (p.condition || 'Lacrado').toLowerCase().includes(query) ||
-        p.chip.toLowerCase().includes(query) ||
-        (p.description && p.description.toLowerCase().includes(query))
-      );
+      const results = productsData.filter(p=>matches(p,query));
 
-      const contentHtml = matches.length === 0
-        ? `<div class="p-4 text-center text-xs text-slate-400">Nenhum aparelho encontrado para "<span class="text-white font-semibold">${value}</span>".</div>`
-        : matches.slice(0, 6).map(p => {
+      const contentHtml = results.length === 0
+        ? `<div class="p-4 text-center text-xs text-slate-400">Nenhum aparelho encontrado para "<span class="text-white font-semibold">${value.replaceAll("&","&amp;").replaceAll("<","&lt;")}</span>".</div>`
+        : results.slice(0, 6).map(p => {
             const cond = p.condition || 'Lacrado';
             const condColor = cond === 'Seminovo' ? 'text-amber-300' : 'text-emerald-300';
             const batSuffix = (p.brand === 'Apple' && cond === 'Seminovo' && p.batteryHealth) ? ` • 🔋 ${p.batteryHealth}%` : '';
@@ -1416,14 +748,14 @@
             >
               <div class="flex items-center gap-3 min-w-0">
                 <img 
-                  src="${p.image}" 
-                  alt="${p.name}" 
-                  onerror="this.onerror=null; this.src='${p.fallbackImage}';"
+                  src="${escapeHtml(p.image)}" 
+                  alt="${escapeHtml(p.name)}" 
+                  onerror="this.onerror=null;this.src='telefone.svg'"
                   class="w-11 h-11 rounded-xl object-cover shrink-0 bg-slate-950"
                 >
                 <div class="min-w-0">
-                  <p class="text-xs font-bold text-white truncate">${p.name}</p>
-                  <p class="text-[11px] text-slate-400 truncate">${p.brand} • <span class="${condColor} font-semibold">${cond}</span> • ${p.defaultStorage}${batSuffix}</p>
+                  <p class="text-xs font-bold text-white truncate">${escapeHtml(p.name)}</p>
+                  <p class="text-[11px] text-slate-400 truncate">${escapeHtml(p.brand)} • <span class="${condColor} font-semibold">${cond}</span> • ${escapeHtml(p.defaultStorage)}${batSuffix}</p>
                 </div>
               </div>
               <span class="text-xs font-extrabold text-emerald-400 shrink-0">${formatCurrency(p.basePrice)}</span>
@@ -1447,6 +779,8 @@
     }
 
     function resetFilters() {
+      qcellFilters.price = qcellEl("qcellPrice").value = "";
+      qcellFilters.memory = qcellEl("qcellMemory").value = "";
       currentSearch = '';
       handleSearch('');
       filterByCondition('Todos');
@@ -1461,18 +795,20 @@
       if (!product) return;
 
       currentModalProduct = product;
+      qcellDetail(product);
       selectedColorIndex = 0;
-      selectedStorageIndex = 0;
+      selectedStorageIndex = Math.max(0,product.storages.findIndex(s=>s.size===product.defaultStorage));
 
       const conditionLabel = product.condition || 'Lacrado';
-      document.getElementById('modalBrandBadge').textContent = `${product.brand} • ${conditionLabel}`;
+      document.getElementById('modalBrandBadge').textContent = `${escapeHtml(product.brand)} • ${conditionLabel}`;
       document.getElementById('modalTagBadge').textContent = product.discountBadge || conditionLabel.toUpperCase();
       document.getElementById('modalConditionNote').textContent = conditionLabel === 'Seminovo'
-        ? 'Qorvian • Seminovo Revisado • Garantia de Procedência'
-        : 'Qorvian • Produto Lacrado • Garantia e Nota Fiscal';
+        ? 'Seminovo • Solicite fotos e detalhes da revisão'
+        : 'Lacrado • Confirme o prazo de garantia com a loja';
       const imgEl = document.getElementById('modalImage');
+      imgEl.alt = product.name;
       imgEl.src = product.image;
-      imgEl.onerror = function() { this.onerror = null; this.src = product.fallbackImage; };
+      imgEl.onerror = function() { this.onerror = null; this.src = 'telefone.svg'; };
 
       document.getElementById('modalTitle').textContent = product.name;
       document.getElementById('modalDescription').textContent = product.description;
@@ -1500,7 +836,7 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+      window.lucide?.createIcons();
     }
 
     function closeProductModal() {
@@ -1513,6 +849,7 @@
     function renderModalVariants() {
       if (!currentModalProduct) return;
 
+      qcellSelectColor();
       const colorContainer = document.getElementById('modalColorOptions');
       const selectedColor = currentModalProduct.colors[selectedColorIndex] || { name: 'Padrão', hex: '#64748b' };
       document.getElementById('selectedColorName').textContent = selectedColor.name;
@@ -1524,34 +861,34 @@
           class="flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${idx === selectedColorIndex ? 'bg-blue-600/20 border-blue-500 text-white shadow' : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'}"
         >
           <span class="w-3.5 h-3.5 rounded-full border border-white/20" style="background-color: ${c.hex}"></span>
-          <span>${c.name}</span>
+          <span>${escapeHtml(c.name)}</span>
         </button>
       `).join('');
 
       const storageContainer = document.getElementById('modalStorageOptions');
-      storageContainer.innerHTML = currentModalProduct.storages.map((s, idx) => `
+      storageContainer.innerHTML = currentModalProduct.storages.map((s, idx) => currentModalProduct.variants && !Number.isFinite(qcellPrice(currentModalProduct,selectedColor.name,s)) ? "" : `
         <button 
           type="button" 
           onclick="selectModalStorage(${idx})"
           class="py-2 px-3 rounded-xl border text-xs font-bold transition-all ${idx === selectedStorageIndex ? 'bg-blue-600 border-blue-500 text-white shadow-md shadow-blue-600/25' : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'}"
         >
-          ${s.size}
+          ${escapeHtml(s.size)}
         </button>
       `).join('');
 
       const currentStorage = currentModalProduct.storages[selectedStorageIndex] || { priceModifier: 0 };
-      const finalPrice = Math.max(100, currentModalProduct.basePrice + currentStorage.priceModifier);
+      const finalPrice = qcellPrice(currentModalProduct,selectedColor.name,currentStorage);
       const oldPriceEl = document.getElementById('modalOldPrice');
 
-      if (currentModalProduct.oldPrice && currentModalProduct.oldPrice > currentModalProduct.basePrice) {
-        oldPriceEl.textContent = formatCurrency(currentModalProduct.oldPrice + currentStorage.priceModifier);
+      if (currentModalProduct.oldPrice && finalPrice===currentModalProduct.basePrice && currentModalProduct.oldPrice > finalPrice) {
+        oldPriceEl.textContent = formatCurrency(currentModalProduct.oldPrice);
         oldPriceEl.classList.remove('hidden');
       } else {
         oldPriceEl.classList.add('hidden');
       }
 
       document.getElementById('modalPrice').textContent = formatCurrency(finalPrice);
-      document.getElementById('modalInstallments').textContent = `ou 12x de ${formatCurrency(finalPrice / 12)} sem juros`;
+      document.getElementById('modalInstallments').textContent = `ou ${currentModalProduct.installments||12}x de ${formatCurrency(finalPrice / (currentModalProduct.installments||12))} (simulação)`;
     }
 
     function selectModalColor(idx) {
@@ -1566,10 +903,11 @@
 
     function orderConfiguredProductOnWhatsapp() {
       if (!currentModalProduct) return;
+      if(qcellOnline){qcellOrder([qcellCurrentItem()]);return;}
       const color = currentModalProduct.colors[selectedColorIndex]?.name || 'Padrão';
       const storageObj = currentModalProduct.storages[selectedStorageIndex] || { size: currentModalProduct.defaultStorage, priceModifier: 0 };
       const conditionLabel = currentModalProduct.condition || 'Lacrado';
-      const finalPrice = Math.max(100, currentModalProduct.basePrice + storageObj.priceModifier);
+      const finalPrice = Math.max(0, currentModalProduct.basePrice + storageObj.priceModifier);
       const batteryLine = (currentModalProduct.brand === 'Apple' && conditionLabel === 'Seminovo' && currentModalProduct.batteryHealth)
         ? `🔋 *Saúde da Bateria:* ${currentModalProduct.batteryHealth}%`
         : null;
@@ -1598,7 +936,9 @@
       const color = currentModalProduct.colors[selectedColorIndex]?.name || 'Padrão';
       const storageObj = currentModalProduct.storages[selectedStorageIndex] || { size: currentModalProduct.defaultStorage, priceModifier: 0 };
       const conditionLabel = currentModalProduct.condition || 'Lacrado';
-      const unitPrice = Math.max(100, currentModalProduct.basePrice + storageObj.priceModifier);
+      const unitPrice = qcellPrice(currentModalProduct,color,storageObj);
+      if(!Number.isFinite(unitPrice)) return;
+      if(!canAdd(currentModalProduct.id)) return;
       const variantKey = `${currentModalProduct.id}-${conditionLabel}-${color}-${storageObj.size}`;
 
       const existing = cart.find(item => item.key === variantKey);
@@ -1641,6 +981,7 @@
     function updateItemQuantity(key, delta) {
       const index = cart.findIndex(item => item.key === key);
       if (index === -1) return;
+      if(delta>0 && !canAdd(cart[index].id,delta)) return;
       cart[index].quantity += delta;
       if (cart[index].quantity <= 0) {
         cart.splice(index, 1);
@@ -1654,6 +995,7 @@
     }
 
     function updateCartUI() {
+      persistCart();
       const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
       document.getElementById('cartBadgeCount').textContent = totalItems;
       document.getElementById('cartDrawerSubtitle').textContent = `${totalItems} ${totalItems === 1 ? 'item selecionado' : 'itens selecionados'}`;
@@ -1672,35 +1014,35 @@
             <p class="text-xs text-slate-400 max-w-xs">Clique em qualquer smartphone da vitrine para escolher cor, armazenamento ou pedir direto no WhatsApp.</p>
           </div>
         `;
-        lucide.createIcons();
+        window.lucide?.createIcons();
         return;
       }
 
       footer.classList.remove('hidden');
-      container.innerHTML = cart.map(item => {
+      container.innerHTML = cart.map((item,index) => {
         const batInfo = (item.brand === 'Apple' && item.condition === 'Seminovo' && item.batteryHealth) ? ` • Bateria ${item.batteryHealth}%` : '';
         return `
         <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 flex gap-3.5 items-center">
           <img 
-            src="${item.image}" 
-            alt="${item.name}" 
-            onerror="this.onerror=null; this.src='${item.fallbackImage}';"
+            src="${escapeHtml(item.image)}" 
+            alt="${escapeHtml(item.name)}" 
+            onerror="this.onerror=null;this.src='telefone.svg'"
             class="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-900"
           >
           <div class="flex-1 min-w-0">
             <div class="flex items-start justify-between gap-2">
-              <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
-              <button onclick="removeCartItem('${item.key}')" class="text-slate-500 hover:text-rose-400 transition-colors">
+              <h4 class="text-sm font-bold text-white truncate">${escapeHtml(item.name)}</h4>
+              <button onclick="removeCartItem(cart[${index}].key)" class="text-slate-500 hover:text-rose-400 transition-colors">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
             </div>
-            <p class="text-xs text-slate-400 mt-0.5">${item.condition || 'Lacrado'}${batInfo} • ${item.storage} • ${item.color}</p>
+            <p class="text-xs text-slate-400 mt-0.5">${item.condition || 'Lacrado'}${batInfo} • ${escapeHtml(item.storage)} • ${escapeHtml(item.color)}</p>
             <div class="flex items-center justify-between mt-2.5">
               <span class="text-sm font-extrabold text-white">${formatCurrency(item.unitPrice * item.quantity)}</span>
               <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1">
-                <button onclick="updateItemQuantity('${item.key}', -1)" class="text-slate-400 hover:text-white text-xs font-bold px-1">-</button>
+                <button onclick="updateItemQuantity(cart[${index}].key, -1)" class="text-slate-400 hover:text-white text-xs font-bold px-1">-</button>
                 <span class="text-xs font-bold text-white min-w-[16px] text-center">${item.quantity}</span>
-                <button onclick="updateItemQuantity('${item.key}', 1)" class="text-slate-400 hover:text-white text-xs font-bold px-1">+</button>
+                <button onclick="updateItemQuantity(cart[${index}].key, 1)" class="text-slate-400 hover:text-white text-xs font-bold px-1">+</button>
               </div>
             </div>
           </div>
@@ -1713,17 +1055,18 @@
       document.getElementById('cartSubtotal').textContent = formatCurrency(subtotal);
       document.getElementById('cartTotal').textContent = formatCurrency(subtotal);
 
-      lucide.createIcons();
+      window.lucide?.createIcons();
     }
 
     function checkoutOrderOnWhatsapp() {
       if (cart.length === 0) return;
+      if(qcellOnline){qcellOrder(cart.map(({id,color,storage,quantity})=>({id,color,storage,qty:quantity})));return;}
 
       const total = cart.reduce((acc, item) => acc + (item.unitPrice * item.quantity), 0);
 
       const itemsLines = cart.map((item, idx) => {
         const batText = (item.brand === 'Apple' && item.condition === 'Seminovo' && item.batteryHealth) ? ` | Bateria: ${item.batteryHealth}%` : '';
-        return `${idx + 1}. *${item.name}* [${item.condition || 'Lacrado'}${batText}] (${item.storage} | ${item.color}) — ${item.quantity}x = ${formatCurrency(item.unitPrice * item.quantity)}`;
+        return `${idx + 1}. *${escapeHtml(item.name)}* [${item.condition || 'Lacrado'}${batText}] (${escapeHtml(item.storage)} | ${escapeHtml(item.color)}) — ${item.quantity}x = ${formatCurrency(item.unitPrice * item.quantity)}`;
       }).join('\n');
 
       const messageParts = [
@@ -1739,539 +1082,6 @@
       openWhatsappWithMessage(messageParts.join('\n'));
     }
 
-    // ==========================================
-    // CONFIGURAÇÃO DO NÚMERO DE WHATSAPP
-    // ==========================================
-    function openWhatsappConfigModal() {
-      document.getElementById('whatsappNumberInput').value = STORE_WHATSAPP;
-      const modal = document.getElementById('whatsappConfigModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-      lucide.createIcons();
-    }
-
-    function closeWhatsappConfigModal() {
-      const modal = document.getElementById('whatsappConfigModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    function saveWhatsappNumber() {
-      const raw = document.getElementById('whatsappNumberInput').value.replace(/\D/g, '');
-      if (raw.length < 10) {
-        showToast('Digite um número válido com DDD (ex: 5586999999999).');
-        return;
-      }
-      STORE_WHATSAPP = raw;
-      localStorage.setItem('qorvian_whatsapp_v1', raw);
-      closeWhatsappConfigModal();
-      showToast('Número de WhatsApp da Qorvian atualizado!');
-    }
-
-    // ==========================================
-    // PAINEL DO PROPRIETÁRIO (SENHA + CADASTRO)
-    // ==========================================
-    function openOwnerPanelModal() {
-      if (!isOwnerAuthenticated) {
-        openOwnerAuthModal();
-        return;
-      }
-
-      renderOwnerProductList();
-      const modal = document.getElementById('ownerPanelModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-      lucide.createIcons();
-    }
-
-    function openOwnerAuthModal() {
-      const input = document.getElementById('ownerPasswordInput');
-      const errorMsg = document.getElementById('ownerAuthError');
-      input.value = '';
-      input.type = 'password';
-      errorMsg.classList.add('hidden');
-
-      const authModal = document.getElementById('ownerAuthModal');
-      authModal.classList.remove('hidden');
-      authModal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-      lucide.createIcons();
-      setTimeout(() => input.focus(), 80);
-    }
-
-    function closeOwnerAuthModal() {
-      const authModal = document.getElementById('ownerAuthModal');
-      authModal.classList.add('hidden');
-      authModal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    function toggleOwnerPasswordVisibility() {
-      const input = document.getElementById('ownerPasswordInput');
-      const eyeIcon = document.getElementById('ownerPasswordEyeIcon');
-      if (input.type === 'password') {
-        input.type = 'text';
-        eyeIcon.setAttribute('data-lucide', 'eye-off');
-      } else {
-        input.type = 'password';
-        eyeIcon.setAttribute('data-lucide', 'eye');
-      }
-      lucide.createIcons();
-    }
-
-    function verifyOwnerPassword(event) {
-      event.preventDefault();
-      const typedPass = document.getElementById('ownerPasswordInput').value;
-      const errorMsg = document.getElementById('ownerAuthError');
-
-      if (typedPass === getOwnerPassword()) {
-        isOwnerAuthenticated = true;
-        errorMsg.classList.add('hidden');
-        closeOwnerAuthModal();
-        openOwnerPanelModal();
-        showToast('Acesso liberado ao Painel do Proprietário!');
-      } else {
-        errorMsg.classList.remove('hidden');
-        document.getElementById('ownerPasswordInput').select();
-      }
-    }
-
-    function lockOwnerPanel() {
-      isOwnerAuthenticated = false;
-      cancelEditOwnerProduct();
-      closeOwnerPanelModal();
-      showToast('Painel do Proprietário bloqueado.');
-    }
-
-    function changeOwnerPassword() {
-      const newPassInput = document.getElementById('newOwnerPasswordInput');
-      const newPass = newPassInput.value.trim();
-
-      if (newPass.length < 4) {
-        showToast('A nova senha deve ter pelo menos 4 caracteres.');
-        return;
-      }
-
-      localStorage.setItem(STORAGE_KEY_OWNER_PASS, newPass);
-      newPassInput.value = '';
-      showToast('Senha do Painel do Proprietário atualizada com sucesso!');
-    }
-
-    function closeOwnerPanelModal() {
-      const modal = document.getElementById('ownerPanelModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-      cancelEditOwnerProduct();
-    }
-
-    function updateOwnerPhotoPreview(src) {
-      const preview = document.getElementById('ownerPhotoPreview');
-      const placeholder = document.getElementById('ownerPhotoPlaceholder');
-      if (src) {
-        preview.src = src;
-        preview.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-      } else {
-        preview.src = '';
-        preview.classList.add('hidden');
-        placeholder.classList.remove('hidden');
-      }
-    }
-
-    function handleOwnerPhotoUrlInput(url) {
-      const trimmed = url.trim();
-      if (trimmed) {
-        ownerUploadedImageDataUrl = '';
-        updateOwnerPhotoPreview(trimmed);
-      } else if (!ownerUploadedImageDataUrl) {
-        updateOwnerPhotoPreview('');
-      }
-    }
-
-    function handleOwnerPhotoUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxDim = 700;
-          let width = img.width;
-          let height = img.height;
-
-          if (width > maxDim || height > maxDim) {
-            if (width > height) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
-            }
-          }
-
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-
-          ownerUploadedImageDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          document.getElementById('ownerPhotoUrl').value = '';
-          updateOwnerPhotoPreview(ownerUploadedImageDataUrl);
-          showToast('Foto carregada e otimizada!');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function guessColorHex(colorName) {
-      const lower = colorName.toLowerCase();
-      if (lower.includes('preto') || lower.includes('black') || lower.includes('grafite')) return '#1e293b';
-      if (lower.includes('branco') || lower.includes('white') || lower.includes('prata') || lower.includes('silver')) return '#e2e8f0';
-      if (lower.includes('azul') || lower.includes('blue')) return '#3b82f6';
-      if (lower.includes('verde') || lower.includes('green') || lower.includes('menta')) return '#10b981';
-      if (lower.includes('rosa') || lower.includes('pink')) return '#ec4899';
-      if (lower.includes('roxo') || lower.includes('lavanda') || lower.includes('purple')) return '#8b5cf6';
-      if (lower.includes('dourado') || lower.includes('gold') || lower.includes('deserto')) return '#d4af37';
-      if (lower.includes('vermelho') || lower.includes('red')) return '#ef4444';
-      return '#64748b';
-    }
-
-    function toggleOwnerBatteryHealthField() {
-      const brandSelect = document.getElementById('ownerBrand');
-      const condSelect = document.getElementById('ownerCondition');
-      const wrapper = document.getElementById('ownerBatteryHealthWrapper');
-      if (!brandSelect || !condSelect || !wrapper) return;
-
-      if (brandSelect.value === 'Apple' && condSelect.value === 'Seminovo') {
-        wrapper.classList.remove('hidden');
-      } else {
-        wrapper.classList.add('hidden');
-      }
-    }
-
-    function handleOwnerConditionChange() {
-      toggleOwnerBatteryHealthField();
-    }
-
-    function startEditOwnerProduct(productId) {
-      const product = productsData.find(p => p.id === productId);
-      if (!product) return;
-
-      editingOwnerProductId = product.id;
-
-      document.getElementById('ownerModelName').value = product.name || '';
-      document.getElementById('ownerBrand').value = product.brand || 'Apple';
-      document.getElementById('ownerCondition').value = product.condition || 'Lacrado';
-      document.getElementById('ownerBatteryHealth').value = (product.condition === 'Seminovo' && product.batteryHealth) ? product.batteryHealth : '';
-      toggleOwnerBatteryHealthField();
-      document.getElementById('ownerImei').value = product.imei || '';
-      document.getElementById('ownerPrice').value = product.basePrice || '';
-      document.getElementById('ownerOldPrice').value = product.oldPrice || '';
-      document.getElementById('ownerScreen').value = product.screen || '';
-      document.getElementById('ownerCamera').value = product.camera || '';
-      document.getElementById('ownerChip').value = product.chip || '';
-      document.getElementById('ownerDescription').value = product.description || '';
-
-      const storagesText = (product.storages && product.storages.length > 0)
-        ? product.storages.map(s => s.size).join(', ')
-        : (product.defaultStorage || '256GB');
-      document.getElementById('ownerStorages').value = storagesText;
-
-      const colorsText = (product.colors && product.colors.length > 0)
-        ? product.colors.map(c => c.name).join(', ')
-        : 'Preto';
-      document.getElementById('ownerColors').value = colorsText;
-
-      if (product.image && product.image.startsWith('data:')) {
-        ownerUploadedImageDataUrl = product.image;
-        document.getElementById('ownerPhotoUrl').value = '';
-      } else {
-        ownerUploadedImageDataUrl = '';
-        document.getElementById('ownerPhotoUrl').value = product.image || '';
-      }
-      updateOwnerPhotoPreview(product.image || '');
-
-      document.getElementById('ownerFormTitle').textContent = `Editando: ${product.name}`;
-      document.getElementById('ownerSubmitBtnText').textContent = 'Salvar Alterações';
-      document.getElementById('ownerFormIcon').setAttribute('data-lucide', 'pencil');
-      document.getElementById('ownerSubmitBtnIcon').setAttribute('data-lucide', 'save');
-      document.getElementById('ownerCancelEditBtn').classList.remove('hidden');
-      document.getElementById('ownerCancelEditBottomBtn').classList.remove('hidden');
-
-      renderOwnerProductList();
-      lucide.createIcons();
-
-      const formEl = document.getElementById('ownerAddProductForm');
-      if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function cancelEditOwnerProduct() {
-      editingOwnerProductId = null;
-
-      const formEl = document.getElementById('ownerAddProductForm');
-      if (formEl) {
-        formEl.reset();
-        document.getElementById('ownerBrand').value = 'Apple';
-        document.getElementById('ownerCondition').value = 'Lacrado';
-        document.getElementById('ownerBatteryHealth').value = '';
-        toggleOwnerBatteryHealthField();
-        document.getElementById('ownerStorages').value = '128GB, 256GB, 512GB';
-        document.getElementById('ownerColors').value = 'Preto Titânio, Branco, Azul';
-      }
-
-      ownerUploadedImageDataUrl = '';
-      updateOwnerPhotoPreview('');
-
-      const formTitle = document.getElementById('ownerFormTitle');
-      const submitText = document.getElementById('ownerSubmitBtnText');
-      const formIcon = document.getElementById('ownerFormIcon');
-      const submitIcon = document.getElementById('ownerSubmitBtnIcon');
-      const cancelTopBtn = document.getElementById('ownerCancelEditBtn');
-      const cancelBottomBtn = document.getElementById('ownerCancelEditBottomBtn');
-
-      if (formTitle) formTitle.textContent = 'Adicionar Novo Smartphone';
-      if (submitText) submitText.textContent = 'Publicar Smartphone na Loja';
-      if (formIcon) formIcon.setAttribute('data-lucide', 'smartphone');
-      if (submitIcon) submitIcon.setAttribute('data-lucide', 'plus-circle');
-      if (cancelTopBtn) cancelTopBtn.classList.add('hidden');
-      if (cancelBottomBtn) cancelBottomBtn.classList.add('hidden');
-
-      renderOwnerProductList();
-      lucide.createIcons();
-    }
-
-    function handleOwnerAddProduct(event) {
-      event.preventDefault();
-
-      const name = document.getElementById('ownerModelName').value.trim();
-      const brand = document.getElementById('ownerBrand').value;
-      const condition = document.getElementById('ownerCondition').value;
-      const isAppleSeminovo = brand === 'Apple' && condition === 'Seminovo';
-      const batteryRaw = parseInt(document.getElementById('ownerBatteryHealth').value, 10);
-      const batteryHealth = isAppleSeminovo && !isNaN(batteryRaw)
-        ? Math.min(100, Math.max(1, batteryRaw))
-        : null;
-      const imei = document.getElementById('ownerImei').value.replace(/\D/g, '').trim();
-      const basePrice = parseFloat(document.getElementById('ownerPrice').value);
-      const oldPriceRaw = parseFloat(document.getElementById('ownerOldPrice').value);
-      const screen = document.getElementById('ownerScreen').value.trim() || '6.7" AMOLED 120Hz';
-      const camera = document.getElementById('ownerCamera').value.trim() || '50MP Pro';
-      const chip = document.getElementById('ownerChip').value.trim() || 'Octa-Core Flagship';
-      const description = document.getElementById('ownerDescription').value.trim() || 'Smartphone disponível na Qorvian com garantia e procedência comprovada.';
-
-      const photoUrlInput = document.getElementById('ownerPhotoUrl').value.trim();
-      const finalImage = ownerUploadedImageDataUrl || photoUrlInput;
-
-      if (!finalImage) {
-        showToast('Por favor, envie uma foto ou cole o link da imagem do smartphone.');
-        return;
-      }
-
-      if (isAppleSeminovo && document.getElementById('ownerBatteryHealth').value !== '' && (isNaN(batteryRaw) || batteryRaw < 1 || batteryRaw > 100)) {
-        showToast('Informe uma saúde da bateria válida entre 1% e 100%.');
-        return;
-      }
-
-      if (imei && imei.length !== 15) {
-        showToast('O IMEI deve conter exatamente 15 dígitos numéricos.');
-        return;
-      }
-
-      if (!name || isNaN(basePrice) || basePrice <= 0) {
-        showToast('Preencha o nome do modelo e um preço válido.');
-        return;
-      }
-
-      const rawStorages = document.getElementById('ownerStorages').value
-        .split(',')
-        .map(s => s.trim())
-        .filter(Boolean);
-      const storageList = rawStorages.length > 0 ? rawStorages : ['256GB'];
-      const storages = storageList.map((size, idx) => ({
-        size,
-        priceModifier: idx * 500
-      }));
-
-      const rawColors = document.getElementById('ownerColors').value
-        .split(',')
-        .map(c => c.trim())
-        .filter(Boolean);
-      const colorList = rawColors.length > 0 ? rawColors : ['Preto'];
-      const colors = colorList.map(cName => ({
-        name: cName,
-        hex: guessColorHex(cName)
-      }));
-
-      const fallbackImg = `https://placehold.co/600x450/0f172a/38bdf8?text=${encodeURIComponent(name)}`;
-
-      if (editingOwnerProductId !== null) {
-        const existingIndex = productsData.findIndex(p => p.id === editingOwnerProductId);
-        if (existingIndex !== -1) {
-          const prev = productsData[existingIndex];
-          productsData[existingIndex] = {
-            ...prev,
-            name,
-            brand,
-            condition,
-            batteryHealth,
-            imei: imei || '',
-            basePrice,
-            oldPrice: !isNaN(oldPriceRaw) && oldPriceRaw > basePrice ? oldPriceRaw : null,
-            isNew: condition === 'Lacrado',
-            screen,
-            camera,
-            chip,
-            defaultStorage: storages[0].size,
-            image: finalImage,
-            fallbackImage: fallbackImg,
-            description,
-            colors,
-            storages
-          };
-
-          saveStoredProducts();
-          renderProducts();
-          cancelEditOwnerProduct();
-          showToast(`${name} atualizado com sucesso!`);
-          return;
-        }
-      }
-
-      const newProduct = {
-        id: Date.now(),
-        name,
-        brand,
-        condition,
-        batteryHealth,
-        imei: imei || '',
-        basePrice,
-        oldPrice: !isNaN(oldPriceRaw) && oldPriceRaw > basePrice ? oldPriceRaw : null,
-        discountBadge: '',
-        isNew: condition === 'Lacrado',
-        screen,
-        camera,
-        chip,
-        defaultStorage: storages[0].size,
-        image: finalImage,
-        fallbackImage: fallbackImg,
-        description,
-        colors,
-        storages
-      };
-
-      productsData.unshift(newProduct);
-      saveStoredProducts();
-      renderProducts();
-      cancelEditOwnerProduct();
-
-      showToast(`${name} (${condition}) publicado na vitrine da Qorvian!`);
-    }
-
-    function renderOwnerProductList() {
-      const listContainer = document.getElementById('ownerProductList');
-      const countEl = document.getElementById('ownerTotalProductsCount');
-      if (!listContainer) return;
-
-      countEl.textContent = productsData.length;
-
-      if (productsData.length === 0) {
-        listContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Nenhum aparelho cadastrado no momento.</p>`;
-        return;
-      }
-
-      listContainer.innerHTML = productsData.map(p => {
-        const cond = p.condition || 'Lacrado';
-        const condStyle = cond === 'Seminovo'
-          ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-          : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
-        const batteryBadge = (p.brand === 'Apple' && cond === 'Seminovo' && p.batteryHealth)
-          ? `<span class="inline-block mt-1 mr-1 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300">Bateria: ${p.batteryHealth}%</span>`
-          : '';
-        const imeiBadge = p.imei
-          ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-amber-300">IMEI: ${p.imei}</span>`
-          : `<span class="inline-block mt-1 text-[10px] text-slate-500">IMEI não informado</span>`;
-        const isBeingEdited = editingOwnerProductId === p.id;
-        const cardBorderClass = isBeingEdited
-          ? 'border-blue-500 bg-blue-950/25'
-          : 'border-slate-800 bg-slate-900';
-
-        return `
-        <div class="${cardBorderClass} border rounded-xl p-2.5 flex items-center justify-between gap-2.5 transition-colors">
-          <div class="flex items-center gap-3 min-w-0">
-            <img 
-              src="${p.image}" 
-              alt="${p.name}" 
-              onerror="this.onerror=null; this.src='${p.fallbackImage}';"
-              class="w-12 h-12 rounded-lg object-cover shrink-0 bg-slate-950"
-            >
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <h5 class="text-xs font-bold text-white truncate">${p.name}</h5>
-                <span class="px-1.5 py-0.5 rounded border text-[9px] font-bold uppercase shrink-0 ${condStyle}">${cond}</span>
-              </div>
-              <span class="block text-[11px] text-slate-400">${p.brand} • ${formatCurrency(p.basePrice)}</span>
-              <div>${batteryBadge}${imeiBadge}</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button 
-              type="button"
-              onclick="startEditOwnerProduct(${p.id})" 
-              class="p-2 rounded-lg bg-slate-800 hover:bg-blue-500/20 text-slate-300 hover:text-blue-400 transition-colors"
-              title="Editar aparelho"
-            >
-              <i data-lucide="pencil" class="w-4 h-4"></i>
-            </button>
-            <button 
-              type="button"
-              onclick="deleteOwnerProduct(${p.id})" 
-              class="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-colors"
-              title="Remover aparelho da loja"
-            >
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-      `;
-      }).join('');
-
-      lucide.createIcons();
-    }
-
-    function deleteOwnerProduct(productId) {
-      const target = productsData.find(p => p.id === productId);
-      if (!target) return;
-
-      if (editingOwnerProductId === productId) {
-        cancelEditOwnerProduct();
-      }
-
-      productsData = productsData.filter(p => p.id !== productId);
-      saveStoredProducts();
-      renderProducts();
-      renderOwnerProductList();
-      showToast(`${target.name} removido da vitrine.`);
-    }
-
-    function resetCatalogToDefault() {
-      cancelEditOwnerProduct();
-      productsData = JSON.parse(JSON.stringify(defaultProductsData));
-      saveStoredProducts();
-      renderProducts();
-      renderOwnerProductList();
-      showToast('Catálogo restaurado para os modelos padrão!');
-    }
-
-    // ==========================================
-    // NOTIFICAÇÃO TOAST
-    // ==========================================
     let toastTimeout;
     function showToast(message) {
       const toast = document.getElementById('toastNotification');
@@ -2301,10 +1111,8 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
-      toggleOwnerBatteryHealthField();
-      renderProducts();
-      updateCartUI();
-      lucide.createIcons();
+      if(!qcellOnline){cart=restoreCart();renderProducts();updateCartUI();}
+      window.lucide?.createIcons();
     });
   </script>
 </body>
