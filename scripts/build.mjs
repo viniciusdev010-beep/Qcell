@@ -1,7 +1,7 @@
 import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 await mkdir('dist', {recursive:true});
-for (const file of ['qcell.js','admin.html','admin.js','qcell.css','iphone 17 pro max.jpg','telefone.svg']) {
+for (const file of ['qcell.js','admin.html','admin.js','admin-3d.css','qcell.css','qcell-phone.glb','iphone 17 pro max.jpg','telefone.svg']) {
   await copyFile(file,'dist/'+file);
 }
 const storefront=await readFile('index.html','utf8');

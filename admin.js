@@ -30,7 +30,100 @@ const photoControl=(target,label)=>`<label>${label}<input type="file" data-uploa
 const roles=['admin','gerente','vendedor','suporte','leitura'];
 const states=['novo','em atendimento','vendido','perdido'];
 const adminRoles=['dono','admin','gerente'];
+const navigation = [
+  {key:'dashboard', label:'Visão geral', short:'Resumo', icon:'layout-dashboard'},
+  {key:'products', label:'Aparelhos', icon:'smartphone', roles:adminRoles},
+  {key:'orders', label:'Pedidos', icon:'receipt-text'},
+  {key:'coupons', label:'Cupons', icon:'ticket-percent', roles:adminRoles},
+  {key:'sellers', label:'Vendedores', icon:'contact-round', roles:adminRoles},
+  {key:'team', label:'Equipe', icon:'users-round', roles:['dono']},
+  {key:'settings', label:'Configurações', icon:'settings-2', roles:adminRoles},
+  {key:'audit', label:'Auditoria', icon:'shield-check', roles:adminRoles}
+];
+const roleLabels = {
+  dono:'Proprietário', admin:'Administrador', gerente:'Gerente',
+  vendedor:'Vendedor', suporte:'Suporte', leitura:'Somente leitura'
+};
+const layout = document.querySelector('#admin-layout');
+const desktopNavigation = document.querySelector('#desktop-navigation');
+const mobileNavigation = document.querySelector('#mobile-navigation');
+const sidebarToggle = document.querySelector('#sidebar-toggle');
+const sectionName = document.querySelector('#section-name');
 let member, tab='dashboard', sequence=0;
+
+function adminIcon(name){
+  return `<span class="qcell-admin-icon" aria-hidden="true"><i data-lucide="${name}"></i></span>`;
+}
+function navButton(section, compact=false){
+  return `<button type="button" data-tab="${section.key}" aria-label="${section.label}" title="${section.label}">
+    ${adminIcon(section.icon)}<span class="qcell-nav-label">${compact ? section.short||section.label : section.label}</span>
+  </button>`;
+}
+function setSidebarCollapsed(collapsed){
+  layout.classList.toggle('qcell-sidebar-collapsed',collapsed);
+  sidebarToggle.setAttribute('aria-expanded',String(!collapsed));
+  const label=collapsed?'Expandir menu':'Recolher menu';
+  sidebarToggle.setAttribute('aria-label',label);
+  sidebarToggle.title=label;
+  sidebarToggle.querySelector('.qcell-nav-label').textContent=label;
+  sidebarToggle.querySelector('#sidebar-toggle-icon').innerHTML=adminIcon(collapsed?'panel-left-open':'panel-left-close');
+  window.lucide?.createIcons();
+}
+function mountAdminNavigation(){
+  const sections=navigation.filter(section=>!section.roles||section.roles.includes(member.role));
+  desktopNavigation.innerHTML=sections.map(section=>navButton(section)).join('');
+
+  const primary=sections.filter(section=>['dashboard','products','orders','coupons'].includes(section.key));
+  const extra=sections.filter(section=>!primary.includes(section));
+  mobileNavigation.innerHTML=primary.map(section=>navButton(section,true)).join('')+(extra.length?
+    `<details id="mobile-more">
+      <summary>${adminIcon('ellipsis')}<span>Mais</span></summary>
+      <div class="qcell-more-panel">${extra.map(section=>navButton(section)).join('')}</div>
+    </details>`:'');
+
+  const name=member.name?.trim()||'Usuário';
+  const initials=name.split(/\s+/).slice(0,2).map(part=>Array.from(part)[0]).join('').toLocaleUpperCase('pt-BR');
+  account.innerHTML=`<div class="qcell-account">
+    <span class="qcell-account-avatar" aria-hidden="true">${e(initials)}</span>
+    <span class="qcell-account-detail"><strong>${e(name)}</strong><small>${e(roleLabels[member.role]||member.role)}</small></span>
+    <button type="button" data-logout aria-label="Sair da conta" title="Sair da conta">${adminIcon('log-out')}</button>
+  </div>`;
+  layout.classList.add('qcell-admin-shell');
+  for(const selector of ['.qcell-sidebar','.qcell-skip','.qcell-admin-crumb','#mobile-navigation']){
+    layout.querySelector(selector).hidden=false;
+  }
+  let collapsed=false;
+  try{collapsed=localStorage.getItem('qcell.sidebarCollapsed')==='true';}catch{}
+  setSidebarCollapsed(collapsed);
+}
+function selectAdminSection(next){
+  sectionName.textContent=navigation.find(section=>section.key===next).label;
+  for(const button of layout.querySelectorAll('[data-tab]')){
+    if(button.dataset.tab===next) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+  const more=mobileNavigation.querySelector('details');
+  if(more){
+    more.classList.toggle('qcell-more-current',Boolean(more.querySelector('[aria-current="page"]')));
+    more.open=false;
+  }
+}
+sidebarToggle.addEventListener('click',()=>{
+  const collapsed=!layout.classList.contains('qcell-sidebar-collapsed');
+  setSidebarCollapsed(collapsed);
+  try{localStorage.setItem('qcell.sidebarCollapsed',String(collapsed));}catch{}
+});
+document.addEventListener('click',event=>{
+  const more=mobileNavigation.querySelector('details[open]');
+  if(more&&!more.contains(event.target)) more.open=false;
+});
+mobileNavigation.addEventListener('keydown',event=>{
+  const more=mobileNavigation.querySelector('details[open]');
+  if(event.key==='Escape'&&more){
+    more.open=false;
+    more.querySelector('summary').focus();
+  }
+});
 
 async function call(path,body,upload){
   const init={};
@@ -131,36 +224,96 @@ async function panels(name){
   const visits=data.events.filter(r=>r.kind==='visita').reduce((n,r)=>n+r.count,0);
   const clicks=data.events.filter(r=>r.kind==='produto').reduce((n,r)=>n+r.count,0);
   const totals=data.leads.reduce((acc,r)=>({leads:acc.leads+r.leads,sold:acc.sold+r.sold,coupons:acc.coupons+r.coupons}),{leads:0,sold:0,coupons:0});
-  const metrics=[['Visitas',visits],['Aberturas de produto',clicks],['Pedidos',totals.leads],
-    ['Cupons usados',totals.coupons],['Conversão',totals.leads?(100*totals.sold/totals.leads).toFixed(1)+'%':'0%']];
+  const metrics=[
+    ['Visitas',visits,'eye'], ['Aberturas de produto',clicks,'smartphone'], ['Pedidos',totals.leads,'receipt-text'],
+    ['Cupons usados',totals.coupons,'ticket-percent'],
+    ['Conversão',totals.leads?(totals.sold/totals.leads).toLocaleString('pt-BR',{style:'percent',maximumFractionDigits:1}):'0%','trending-up']
+  ];
   const days=[...new Set([...data.events,...data.leads].map(x=>x.day))].sort();
-  return '<h1>Últimos 30 dias</h1><div class="qcell-grid">'+metrics.map(([label,value])=>
-    `<div class="qcell-row">${label}<div class="qcell-metric">${value}</div></div>`).join('')+'</div>'+
-    `<h2 style="margin-top:1.25rem">Atividade por dia</h2>${days.length?`<label>Indicador <select id="metric">
+  return `<header class="qcell-overview-hero">
+    <div class="qcell-overview-intro">
+      <span class="qcell-overview-period">${adminIcon('calendar-days')} Últimos 30 dias</span>
+      <h1>Visão geral <span>da loja</span></h1>
+      <p>Acompanhe os pedidos e o desempenho da sua loja em um só lugar.</p>
+    </div>
+    <div class="qcell-overview-scene">
+      <span class="qcell-scene-orbit" aria-hidden="true"></span>
+      <span class="qcell-scene-shadow" aria-hidden="true"></span>
+      <span class="qcell-scene-fallback" aria-hidden="true">Q</span>
+      <model-viewer src="qcell-phone.glb" alt="Celular Qcell em 3D" loading="eager" camera-controls
+        camera-orbit="29deg 80deg 0.39m" min-camera-orbit="auto 65deg auto" max-camera-orbit="auto 105deg auto"
+        field-of-view="32deg" interaction-prompt="none" disable-zoom disable-pan touch-action="pan-y"
+        environment-image="neutral" exposure="1.15"></model-viewer>
+    </div>
+  </header>
+  <dl class="qcell-overview-metrics">
+    ${metrics.map(([label,value,icon])=>`<div class="qcell-overview-metric" data-tilt>
+      <dt>${adminIcon(icon)}<span>${label}</span></dt>
+      <dd class="qcell-metric">${value}</dd>
+    </div>`).join('')}
+  </dl>
+  <div class="qcell-overview-details">
+    <section class="qcell-overview-card"><h2>Atividade por dia</h2>${days.length?`<label>Indicador <select id="metric">
     <option value="visita">Visitas</option><option value="produto">Aberturas de produto</option><option value="leads">Pedidos</option><option value="sold">Vendas</option></select></label>
     <div class="qcell-list">${days.map(day=>{
       const count=kind=>data.events.find(v=>v.day===day&&v.kind===kind)?.count||0;
       const lead=data.leads.find(x=>x.day===day)||{};
       return `<div class="qcell-row metric-day" data-visita="${count('visita')}" data-produto="${count('produto')}" data-leads="${lead.leads||0}" data-sold="${lead.sold||0}">
         <label>${e(day.split('-').reverse().join('/'))} <span>${count('visita')}</span><meter class="qcell-bar" min="0" max="${Math.max(1,visits)}" value="${count('visita')}"></meter></label></div>`;
-    }).join('')}</div>`:'<p>Ainda sem atividade registrada.</p>'}`+
-    '<h2>Desempenho por vendedor</h2>'+list(data.sellers.map(s=>'<div class="qcell-row">'+e(s.name)+' · '+s.leads+' pedidos · '+s.sold+' vendas</div>'));
+    }).join('')}</div>`:`<p class="qcell-overview-empty">${adminIcon('chart-no-axes-combined')} Ainda sem atividade registrada.</p>`}
+    </section>
+    <section class="qcell-overview-card"><h2>Desempenho por vendedor</h2>
+      ${data.sellers.length?list(data.sellers.map(s=>'<div class="qcell-row">'+e(s.name)+' · '+s.leads+' pedidos · '+s.sold+' vendas</div>')):
+        `<p class="qcell-overview-empty">${adminIcon('users-round')} Nenhum registro.</p>`}
+    </section>
+  </div>`;
+}
+
+let phoneViewerModule;
+function setupOverview() {
+  const viewer = app.querySelector('model-viewer');
+  const scene = viewer.closest('.qcell-overview-scene');
+  viewer.addEventListener('load',()=>scene.classList.add('qcell-model-ready'),{once:true});
+  phoneViewerModule ||= import('./model-viewer.js');
+  phoneViewerModule.catch(()=>{phoneViewerModule = undefined;});
+
+  const shouldTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  for(const card of app.querySelectorAll('[data-tilt]')){
+    card.addEventListener('pointermove',event=>{
+      if(!shouldTilt.matches||event.pointerType==='touch') return;
+      const bounds=card.getBoundingClientRect();
+      const x=Math.min(1,Math.max(0,(event.clientX-bounds.left)/bounds.width));
+      const y=Math.min(1,Math.max(0,(event.clientY-bounds.top)/bounds.height));
+      card.style.setProperty('--light-x',`${x*100}%`);
+      card.style.setProperty('--light-y',`${y*100}%`);
+      card.style.setProperty('--tilt-x',`${(.5-y)*10}deg`);
+      card.style.setProperty('--tilt-y',`${(x-.5)*10}deg`);
+      card.classList.add('qcell-card-tilting');
+    });
+    for (const type of ['pointerleave','pointercancel']) {
+      card.addEventListener(type,()=>card.classList.remove('qcell-card-tilting'));
+    }
+  }
 }
 
 async function show(next){
   const current=++sequence;
   tab=next;
-  const tabs=[['dashboard','Resumo'],['orders','Pedidos']];
-  if(adminRoles.includes(member.role)) tabs.push(['products','Aparelhos'],['coupons','Cupons'],['sellers','Vendedores'],['settings','Loja'],['audit','Auditoria']);
-  if(member.role==='dono') tabs.push(['team','Equipe']);
-  const nav='<nav aria-label="Painel" class="qcell-nav qcell-actions">'+tabs.map(([key,label])=>
-    `<button data-tab="${key}" aria-current="${key===tab}">${label}</button>`).join('')+'</nav>';
-  app.innerHTML=nav+'<section class="qcell-panel" aria-busy="true">Carregando…</section>';
+  selectAdminSection(next);
+  app.setAttribute('aria-busy','true');
+  app.innerHTML='<section class="qcell-panel qcell-loading" aria-label="Carregando"><span></span><span></span><span></span></section>';
   try {
-    const view=await panels(tab);
-    if(current===sequence) app.innerHTML=nav+'<section class="qcell-panel">'+view+'</section>';
+    const view=await panels(next);
+    if(current===sequence){
+      const style=next==='dashboard'?' qcell-overview':'';
+      app.innerHTML='<section class="qcell-panel qcell-section'+style+'">'+view+'</section>';
+      window.lucide?.createIcons();
+      if(next==='dashboard') setupOverview();
+    }
   } catch(error) {
-    if(current===sequence) app.innerHTML=nav+'<p role="alert">'+e(error.message)+'</p>';
+    if(current===sequence) app.innerHTML='<p class="qcell-panel" role="alert">'+e(error.message)+'</p>';
+  } finally {
+    if(current===sequence) app.setAttribute('aria-busy','false');
   }
 }
 function login(mode='login'){
@@ -183,7 +336,7 @@ async function init(){
     }
     if(location.hash.startsWith('#convite=')) return login();
     member=await call('admin/session');
-    account.innerHTML=e(member.name)+' <button data-logout>Sair</button>';
+    mountAdminNavigation();
     await show('dashboard');
   } catch(error){
     login(location.hash==='#primeiro-acesso'?'setup':'login');
@@ -193,7 +346,13 @@ async function init(){
 document.addEventListener('click',async event=>{
   const button=event.target.closest('button');
   if(!button) return;
-  if(button.dataset.tab){statusLine.textContent='';await show(button.dataset.tab);}
+  if(button.dataset.tab){
+    statusLine.textContent='';
+    const collapsible=button.closest('#mobile-more');
+    if(collapsible) app.focus({preventScroll:true});
+    window.scrollTo(0,0);
+    await show(button.dataset.tab);
+  }
   if(button.dataset.login){statusLine.textContent='';login(button.dataset.login);}
   if(button.dataset.stock){
     button.disabled=true;

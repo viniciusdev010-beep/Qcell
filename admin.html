@@ -6,16 +6,36 @@
 <meta name="robots" content="noindex">
 <title>Painel Qcell</title>
 <link rel="stylesheet" href="qcell.css">
+<link rel="stylesheet" href="admin-3d.css">
+<script src="lucide.js" defer></script>
 <script src="admin.js" defer></script>
 </head>
 <body class="qcell-ui qcell-admin">
-<main class="qcell-frame">
-  <header class="qcell-inline">
-    <a class="qcell-brand" href="/">Qcell <small>by Qorvian Labs</small></a>
-    <div id="account" class="qcell-actions"></div>
-  </header>
-  <div id="app" aria-busy="true"></div>
-  <p id="status" role="status"></p>
-</main>
+<div id="admin-layout" class="qcell-frame">
+  <a class="qcell-skip" href="#app" hidden>Pular para o conteúdo</a>
+  <aside class="qcell-sidebar" aria-label="Painel Qcell" hidden>
+    <a class="qcell-sidebar-brand" href="/" aria-label="Abrir loja Qcell">
+      <span class="qcell-brand-mark" aria-hidden="true">Q</span>
+      <span class="qcell-brand-name">Qcell <small>by Qorvian Labs</small></span>
+    </a>
+    <nav id="desktop-navigation" aria-label="Navegação do painel"></nav>
+    <button type="button" id="sidebar-toggle" aria-controls="desktop-navigation" aria-expanded="true" aria-label="Recolher menu">
+      <span id="sidebar-toggle-icon" aria-hidden="true"></span>
+      <span class="qcell-nav-label">Recolher menu</span>
+    </button>
+  </aside>
+  <div class="qcell-admin-workspace">
+    <header class="qcell-admin-header">
+      <a class="qcell-brand" href="/">Qcell <small>by Qorvian Labs</small></a>
+      <div class="qcell-admin-crumb" hidden><span>Painel</span><span aria-hidden="true">/</span><strong id="section-name"></strong></div>
+      <div id="account"></div>
+    </header>
+    <main class="qcell-admin-main">
+      <div id="app" tabindex="-1" aria-busy="true"></div>
+      <p id="status" role="status"></p>
+    </main>
+  </div>
+  <nav id="mobile-navigation" aria-label="Navegação no celular" hidden></nav>
+</div>
 </body>
 </html>
