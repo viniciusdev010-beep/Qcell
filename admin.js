@@ -34,6 +34,7 @@ const navigation = [
   {key:'dashboard', label:'Visão geral', short:'Resumo', icon:'layout-dashboard'},
   {key:'products', label:'Aparelhos', icon:'smartphone', roles:adminRoles},
   {key:'orders', label:'Pedidos', icon:'receipt-text'},
+  {key:'sold-items', label:'Itens vendidos', icon:'package-check', roles:['dono']},
   {key:'coupons', label:'Cupons', icon:'ticket-percent', roles:adminRoles},
   {key:'sellers', label:'Vendedores', icon:'contact-round', roles:adminRoles},
   {key:'team', label:'Equipe', icon:'users-round', roles:['dono']},
@@ -154,6 +155,7 @@ const time=n=>[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':'
 const minutes=value=>{const [h,m]=value.split(':').map(Number);return h*60+m;};
 async function panels(name){
   if(name==='dashboard') return overviewShell();
+  if(name==='sold-items') return soldItemsMarkup();
   const data=await call('admin/'+name);
   if(name==='products') {
     const total=data.reduce((n,p)=>n+(p.stock||0),0);
@@ -283,10 +285,11 @@ async function show(next){
   try {
     const view=await panels(next);
     if(current===sequence){
-      const style=next==='dashboard'?' qcell-overview':'';
+      const style=next==='dashboard'?' qcell-overview':next==='sold-items'?' qcell-sold-workspace':'';
       app.innerHTML='<section class="qcell-panel qcell-section'+style+'">'+view+'</section>';
       window.lucide?.createIcons();
       if(next==='dashboard') setupOverview();
+      if(next==='sold-items') mountSoldItems(app.querySelector('#sold-items-report'));
     }
   } catch(error) {
     if(current===sequence) app.innerHTML='<p class="qcell-panel" role="alert">'+e(error.message)+'</p>';

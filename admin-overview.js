@@ -96,6 +96,7 @@ function renderOverviewReport(target,report,metric){
       <section class="qcell-overview-card qcell-seller-report"><h2>Desempenho por vendedor</h2>
         <p>Pedidos registrados no período selecionado.</p>
         ${sellerRows?'<ul>'+sellerRows+'</ul>':`<p class="qcell-overview-empty">${adminIcon('users-round')} Nenhum pedido no período selecionado.</p>`}
+        ${member.role==='dono'?'<button type="button" class="qcell-sold-shortcut" data-tab="sold-items">Ver itens vendidos</button>':''}
       </section>
     </div>`;
   window.lucide?.createIcons({root:target});

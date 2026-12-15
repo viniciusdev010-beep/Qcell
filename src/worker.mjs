@@ -1,5 +1,6 @@
 import { neon } from '@neondatabase/serverless';
 import { dashboardReport } from './dashboard-report.mjs';
+import { soldItemsReport } from './sold-items.mjs';
 
 const roles = ['admin','gerente','vendedor','suporte','leitura'];
 const managers = ['dono','admin','gerente'];
@@ -176,6 +177,10 @@ export async function api(request, env, sql) {
     if(state==='vendido') requireRole(member,[...managers,'vendedor']);
     await sql`SELECT update_lead(${uuid(rawId)}::uuid,${state},${member.id}::bigint)`;
     return json({ok:true});
+  }
+  if(action==='sold-items'&&get){
+    requireRole(member,['dono']);
+    return json(await soldItemsReport(sql,url.searchParams));
   }
   if(action==='dashboard' && get){
     if(url.searchParams.has('period')) return json(await dashboardReport(sql,url.searchParams));

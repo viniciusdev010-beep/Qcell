@@ -1,0 +1,109 @@
+.qcell-admin-shell .qcell-sold-workspace {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#sold-items-report { display: grid; gap: 1rem; container-type: inline-size; min-width: 0; }
+.qcell-sold-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding: clamp(1.1rem, 3vw, 2.2rem);
+  border: 1px solid #92a9f044;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 92% 0%, #553aa966, transparent 65%), linear-gradient(120deg,#18284b,#101933 65%);
+  box-shadow: inset 0 1px #bfcaff33, 0 14px 28px #02051554;
+}
+.qcell-admin-shell .qcell-sold-heading h1 {
+  margin: 0 0 .42rem;
+  font-size: clamp(1.85rem, 4vw, 3.25rem);
+  font-weight: 760;
+  letter-spacing: -.045em;
+}
+.qcell-sold-heading p { margin: 0; max-width: 54ch; color: #b6c5e4; font-size: .9rem; }
+.qcell-sold-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .6rem;
+  border: 1px solid #8dc9fa4d;
+  border-radius: .55rem;
+  background: #27476d72;
+  color: #bceaff;
+  font-size: .76rem;
+  white-space: nowrap;
+}
+.qcell-sold-owner .qcell-admin-icon { width: 1rem; height: 1rem; }
+.qcell-sold-seller { max-width: 19rem; margin-top: .78rem; font-size: .8rem; }
+[data-sold-content] { display: grid; gap: 1rem; min-width: 0; }
+.qcell-sold-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; margin: 0; }
+.qcell-sold-summary .qcell-overview-metric { min-height: 100px; }
+.qcell-sold-results { padding: clamp(.9rem, 2vw, 1.2rem); }
+.qcell-sold-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: .65rem;
+}
+.qcell-sold-results-header h2 { margin: 0; }
+.qcell-sold-results-header > span { color: #aebedd; font-size: .79rem; }
+.qcell-sold-results table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: .85rem;
+  text-align: left;
+}
+.qcell-sold-results table th, .qcell-sold-results table td { padding: .7rem .55rem; }
+.qcell-sold-results thead { color: #b4c5e9; background: #152443; font-size: .76rem; }
+.qcell-sold-results tbody tr:nth-child(even) { background: #1b2b472e; }
+.qcell-sold-results tbody tr:hover { background: #26385b55; }
+.qcell-sold-results tbody th, .qcell-sold-results tbody td { border-bottom: 1px solid #899dcc29; }
+.qcell-sold-results tbody th { max-width: 250px; overflow-wrap: anywhere; }
+.qcell-sold-results tbody th strong { color: #eaf1ff; font-weight: 690; }
+.qcell-sold-results tbody small { display: block; color: #a9b9d6; font-size: .74rem; font-weight: 400; }
+.qcell-sold-results td:nth-child(3), .qcell-sold-results td:nth-child(4) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.qcell-ui .qcell-sold-results [data-sold-copy] {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .25rem .43rem;
+  border-radius: .35rem;
+  color: #a4dcfa;
+  background: #1c345a;
+  font-size: .74rem;
+}
+.qcell-sold-results [data-sold-copy] .qcell-admin-icon { width: .82rem; height: .82rem; }
+.qcell-sold-results td:last-child small { margin-top: .22rem; white-space: nowrap; }
+.qcell-sold-mobile-label { display: none; }
+.qcell-sold-pages { display: flex; justify-content: center; align-items: center; gap: .65rem; margin-top: .8rem; }
+.qcell-sold-pages span, .qcell-sold-pages button { font-size: .79rem; }
+.qcell-sold-pages button:disabled { cursor: default; }
+#sold-items-report .qcell-report-note { margin: .78rem 0 0; color: #adbbd6; font-size: .75rem; }
+.qcell-ui .qcell-sold-shortcut { margin-top: .85rem; color: #b7e8ff; font-size: .83rem; }
+
+@container (max-width: 650px) {
+  .qcell-sold-results table, .qcell-sold-results tbody { display: block; }
+  .qcell-sold-results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .qcell-sold-results tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    margin-bottom: .63rem;
+    border: 1px solid #91a8e436;
+    border-radius: .65rem;
+    background: #0b1830;
+  }
+  .qcell-sold-results tbody th:nth-child(n), .qcell-sold-results tbody td {
+    max-width: none;
+    padding: .55rem .58rem;
+    border-bottom: 0;
+  }
+  .qcell-sold-results tbody th, .qcell-sold-results tbody td:last-child { grid-column: 1/-1; }
+  .qcell-sold-results tbody th { border-bottom: 1px solid #899dcc29; }
+  .qcell-sold-mobile-label { display: block; color: #a6b8dc; font-size: .7rem; }
+  .qcell-sold-results td:last-child small { display: inline; padding-inline-start: .32rem; white-space: normal; }
+}
