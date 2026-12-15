@@ -1,0 +1,175 @@
+#overview-report, [data-report-content] {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+#overview-report { container-type: inline-size; }
+#overview-report .qcell-overview-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#overview-report .qcell-overview-metric:last-child { grid-column: span 2; }
+@container (min-width: 530px) {
+  #overview-report .qcell-overview-metrics { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  #overview-report .qcell-overview-metric { grid-column: span 2; }
+  #overview-report .qcell-overview-metric:nth-child(n+4) { grid-column: span 3; }
+}
+@container (min-width: 740px) {
+  #overview-report .qcell-overview-metrics { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  #overview-report .qcell-overview-metric:nth-child(n) { grid-column: auto; padding-inline: .76rem; }
+}
+.qcell-report-controls { padding: .95rem 1.12rem; }
+.qcell-report-controls-main, .qcell-activity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem;
+}
+.qcell-report-controls h2, .qcell-activity-header h2, .qcell-seller-report h2 {
+  margin: 0 0 .24rem;
+}
+.qcell-report-controls p, .qcell-activity-header p, .qcell-seller-report > p {
+  margin: 0;
+  color: #acbbd9;
+  font-size: .78rem;
+}
+.qcell-period-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .22rem;
+  align-items: center;
+  padding: .22rem;
+  border: 1px solid #879ce832;
+  border-radius: .75rem;
+  background: #0c142a;
+}
+.qcell-ui .qcell-period-options button {
+  min-height: 37px;
+  padding: .42rem .68rem;
+  border: 1px solid transparent;
+  border-radius: .54rem;
+  background: transparent;
+  color: #b8c5e0;
+  font-size: .78rem;
+  font-weight: 630;
+}
+.qcell-ui .qcell-period-options button:hover { color: #f1f6ff; background: #1d2b4f; }
+.qcell-ui .qcell-period-options button[aria-pressed="true"] {
+  border-color: #86a2fa64;
+  color: #eaf4ff;
+  background: linear-gradient(136deg,#344586,#22355f);
+  box-shadow: inset 0 1px #a5bcff3b;
+}
+.qcell-ui .qcell-custom-period {
+  display: grid;
+  align-items: end;
+  grid-template-columns: repeat(2,minmax(0,10.75rem)) max-content;
+  gap: .6rem;
+  margin-top: .85rem;
+}
+.qcell-custom-period label { font-size: .79rem; }
+.qcell-report-controls .qcell-report-status { margin-top: .6rem; color: #a2ddf5; }
+.qcell-report-controls .qcell-report-error { color: #ffadb7; }
+.qcell-overview-metric { display: flex; flex-direction: column; }
+.qcell-overview-metric dt { min-height: 1.85rem; }
+.qcell-metric-comparison {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  margin: .55rem 0 0;
+  color: #b6c4dd;
+  font-size: .71rem;
+}
+.qcell-delta {
+  display: inline-flex;
+  gap: .25rem;
+  align-items: center;
+  width: max-content;
+  padding: .12rem .36rem;
+  border: 1px solid #a6bce439;
+  border-radius: 6px;
+  background: #53689440;
+  color: #d9e8ff;
+  font-weight: 680;
+}
+.qcell-delta .qcell-admin-icon { width: .78rem; height: .78rem; }
+.qcell-delta-up { border-color: #5eeab449; background: #2369544d; color: #93f2c8; }
+.qcell-delta-down { border-color: #f892ac4a; background: #88415b42; color: #ffc0d1; }
+.qcell-metric-previous { font-variant-numeric: tabular-nums; }
+.qcell-report-details { grid-template-columns: minmax(0,2.32fr) minmax(0,1fr); gap: .85rem; }
+.qcell-activity-card, .qcell-seller-report { min-height: 100%; }
+.qcell-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .48rem 1.15rem;
+  margin-top: .95rem;
+  color: #bdcae6;
+  font-size: .74rem;
+}
+.qcell-chart-legend span { display: inline-flex; align-items: center; gap: .42rem; }
+.qcell-chart-legend i {
+  display: inline-block;
+  width: 1.3rem;
+  border-top: 2px solid #70e5fb;
+}
+.qcell-chart-legend span+span i { border-top: 2px dashed #ae9cf3; }
+.qcell-chart-plot {
+  height: clamp(190px,22vw,275px);
+  margin-top: .43rem;
+  border-radius: 8px;
+}
+.qcell-chart-plot canvas { display: block; width: 100%; height: 100%; }
+.qcell-chart-readout {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .48rem .95rem;
+  min-height: 2rem;
+  padding: .45rem .6rem;
+  border: 1px solid #829cc340;
+  border-radius: .55rem;
+  background: #0a1832;
+  color: #dce8fb;
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+}
+.qcell-chart-readout > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .22rem .38rem; }
+.qcell-chart-readout > div + div { padding-left: .7rem; border-left: 1px solid #829cc33a; }
+.qcell-chart-readout strong { font-size: .87rem; color: #99ebfd; }
+.qcell-chart-readout > div + div strong { color: #c8b7f8; }
+.qcell-chart-empty {
+  margin-top: .6rem;
+  color: #c1cce1;
+  font-size: .82rem;
+}
+.qcell-activity-card .qcell-report-note {
+  margin: .8rem 0 0;
+  color: #a2b1cd;
+  font-size: .72rem;
+}
+.qcell-seller-report ul { display: grid; gap: .55rem; padding: 0; margin: .9rem 0 0; list-style: none; }
+.qcell-seller-report li {
+  display: grid;
+  gap: .17rem;
+  padding: .72rem;
+  border: 1px solid #8ea1dc2b;
+  border-radius: .64rem;
+  background: #0d1830;
+}
+.qcell-seller-report li strong { color: #e4edff; font-size: .84rem; }
+.qcell-seller-report li span { color: #b1c0dc; font-size: .75rem; }
+.qcell-seller-report .qcell-overview-empty { margin-top: .9rem; }
+
+@media (max-width: 940px) {
+  .qcell-report-details { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 600px) {
+  .qcell-report-controls { padding: .78rem; }
+  .qcell-report-controls-main { display: grid; gap: .6rem; }
+  .qcell-period-options { max-width: 100%; }
+  .qcell-ui .qcell-period-options button { min-height: 43px; padding-inline: .46rem; font-size: .73rem; }
+  .qcell-ui .qcell-custom-period { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .qcell-custom-period button { grid-column: 1/-1; }
+  .qcell-custom-period input { min-width: 0; }
+  .qcell-chart-plot { height: 198px; }
+  .qcell-activity-card,.qcell-seller-report { padding-inline: .8rem; }
+}

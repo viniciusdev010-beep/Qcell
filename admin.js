@@ -153,6 +153,7 @@ function productForm(p={}){
 const time=n=>[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':');
 const minutes=value=>{const [h,m]=value.split(':').map(Number);return h*60+m;};
 async function panels(name){
+  if(name==='dashboard') return overviewShell();
   const data=await call('admin/'+name);
   if(name==='products') {
     const total=data.reduce((n,p)=>n+(p.stock||0),0);
@@ -221,18 +222,12 @@ async function panels(name){
       ${field('Instagram','instagram',data.instagram)}${area('Mensagem inicial do WhatsApp','message',data.message)}`);
   }
   if(name==='audit') return '<h1>Auditoria</h1>'+list(data.map(a=>row(a.action,date(a.created),'<p>'+e(a.name||'Sistema')+' · '+e(a.target)+'</p>')));
-  const visits=data.events.filter(r=>r.kind==='visita').reduce((n,r)=>n+r.count,0);
-  const clicks=data.events.filter(r=>r.kind==='produto').reduce((n,r)=>n+r.count,0);
-  const totals=data.leads.reduce((acc,r)=>({leads:acc.leads+r.leads,sold:acc.sold+r.sold,coupons:acc.coupons+r.coupons}),{leads:0,sold:0,coupons:0});
-  const metrics=[
-    ['Visitas',visits,'eye'], ['Aberturas de produto',clicks,'smartphone'], ['Pedidos',totals.leads,'receipt-text'],
-    ['Cupons usados',totals.coupons,'ticket-percent'],
-    ['Conversão',totals.leads?(totals.sold/totals.leads).toLocaleString('pt-BR',{style:'percent',maximumFractionDigits:1}):'0%','trending-up']
-  ];
-  const days=[...new Set([...data.events,...data.leads].map(x=>x.day))].sort();
+}
+
+function overviewShell(){
   return `<header class="qcell-overview-hero">
     <div class="qcell-overview-intro">
-      <span class="qcell-overview-period">${adminIcon('calendar-days')} Últimos 30 dias</span>
+      <span class="qcell-overview-period">${adminIcon('calendar-days')} <span data-overview-period>Últimos 30 dias</span></span>
       <h1>Visão geral <span>da loja</span></h1>
       <p>Acompanhe os pedidos e o desempenho da sua loja em um só lugar.</p>
     </div>
@@ -245,28 +240,7 @@ async function panels(name){
         field-of-view="32deg" interaction-prompt="none" disable-zoom disable-pan touch-action="pan-y"
         environment-image="neutral" exposure="1.15"></model-viewer>
     </div>
-  </header>
-  <dl class="qcell-overview-metrics">
-    ${metrics.map(([label,value,icon])=>`<div class="qcell-overview-metric" data-tilt>
-      <dt>${adminIcon(icon)}<span>${label}</span></dt>
-      <dd class="qcell-metric">${value}</dd>
-    </div>`).join('')}
-  </dl>
-  <div class="qcell-overview-details">
-    <section class="qcell-overview-card"><h2>Atividade por dia</h2>${days.length?`<label>Indicador <select id="metric">
-    <option value="visita">Visitas</option><option value="produto">Aberturas de produto</option><option value="leads">Pedidos</option><option value="sold">Vendas</option></select></label>
-    <div class="qcell-list">${days.map(day=>{
-      const count=kind=>data.events.find(v=>v.day===day&&v.kind===kind)?.count||0;
-      const lead=data.leads.find(x=>x.day===day)||{};
-      return `<div class="qcell-row metric-day" data-visita="${count('visita')}" data-produto="${count('produto')}" data-leads="${lead.leads||0}" data-sold="${lead.sold||0}">
-        <label>${e(day.split('-').reverse().join('/'))} <span>${count('visita')}</span><meter class="qcell-bar" min="0" max="${Math.max(1,visits)}" value="${count('visita')}"></meter></label></div>`;
-    }).join('')}</div>`:`<p class="qcell-overview-empty">${adminIcon('chart-no-axes-combined')} Ainda sem atividade registrada.</p>`}
-    </section>
-    <section class="qcell-overview-card"><h2>Desempenho por vendedor</h2>
-      ${data.sellers.length?list(data.sellers.map(s=>'<div class="qcell-row">'+e(s.name)+' · '+s.leads+' pedidos · '+s.sold+' vendas</div>')):
-        `<p class="qcell-overview-empty">${adminIcon('users-round')} Nenhum registro.</p>`}
-    </section>
-  </div>`;
+  </header>${overviewReportMarkup()}`;
 }
 
 let phoneViewerModule;
@@ -277,8 +251,12 @@ function setupOverview() {
   phoneViewerModule ||= import('./model-viewer.js');
   phoneViewerModule.catch(()=>{phoneViewerModule = undefined;});
 
+  bindOverviewReport(app.querySelector('#overview-report'));
+}
+
+function applyMetricTilt(container) {
   const shouldTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  for(const card of app.querySelectorAll('[data-tilt]')){
+  for(const card of container.querySelectorAll('[data-tilt]')){
     card.addEventListener('pointermove',event=>{
       if(!shouldTilt.matches||event.pointerType==='touch') return;
       const bounds=card.getBoundingClientRect();
@@ -369,14 +347,6 @@ document.addEventListener('click',async event=>{
 });
 app.addEventListener('change',async event=>{
   const input=event.target;
-  if(input.id==='metric'){
-    const bars=[...app.querySelectorAll('.metric-day')], max=Math.max(1,...bars.map(x=>Number(x.dataset[input.value])));
-    for(const bar of bars){
-      bar.querySelector('span').textContent=bar.dataset[input.value];
-      const meter=bar.querySelector('meter');
-      meter.max=max;meter.value=Number(bar.dataset[input.value]);
-    }
-  }
   if(!input.dataset.upload||!input.files[0]) return;
   const file=input.files[0], field=input.form.elements[input.dataset.upload];
   input.disabled=true;

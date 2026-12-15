@@ -1,4 +1,5 @@
 import { neon } from '@neondatabase/serverless';
+import { dashboardReport } from './dashboard-report.mjs';
 
 const roles = ['admin','gerente','vendedor','suporte','leitura'];
 const managers = ['dono','admin','gerente'];
@@ -177,6 +178,7 @@ export async function api(request, env, sql) {
     return json({ok:true});
   }
   if(action==='dashboard' && get){
+    if(url.searchParams.has('period')) return json(await dashboardReport(sql,url.searchParams));
     const [events,leads,sellers]=await sql.transaction([
       sql`SELECT created::date::text AS day,kind,count(*)::int AS count FROM events WHERE created>=current_date-29 GROUP BY 1,2 ORDER BY 1`,
       sql`SELECT created::date::text AS day,count(*)::int AS leads,count(*) FILTER(WHERE coupon IS NOT NULL)::int AS coupons,
