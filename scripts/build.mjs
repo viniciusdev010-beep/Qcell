@@ -3,7 +3,8 @@ import { execFileSync } from 'node:child_process';
 await mkdir('dist', {recursive:true});
 for (const file of [
   'qcell.js','admin.html','admin.js','admin-3d.css','admin-overview.js','admin-overview.css',
-  'admin-sold-items.js','admin-sold-items.css','qcell.css','qcell-phone.glb','iphone 17 pro max.jpg','telefone.svg'
+  'admin-sold-items.js','admin-sold-items.css','admin-kanban.js','admin-kanban.css',
+  'qcell.css','qcell-phone.glb','iphone 17 pro max.jpg','telefone.svg'
 ]) {
   await copyFile(file,'dist/'+file);
 }

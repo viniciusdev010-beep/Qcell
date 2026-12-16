@@ -156,6 +156,7 @@ const minutes=value=>{const [h,m]=value.split(':').map(Number);return h*60+m;};
 async function panels(name){
   if(name==='dashboard') return overviewShell();
   if(name==='sold-items') return soldItemsMarkup();
+  if(name==='orders') return kanbanMarkup();
   const data=await call('admin/'+name);
   if(name==='products') {
     const total=data.reduce((n,p)=>n+(p.stock||0),0);
@@ -195,15 +196,6 @@ async function panels(name){
       ${check('Disponível','active',s.active!==false)}`);
     return '<h1>Vendedores</h1>'+row('Cadastrar vendedor','',edit())+
       list(data.map(s=>row(s.name,s.leads+' pedidos · '+(s.active?'Ativo':'Desativado'),edit(s))));
-  }
-  if(name==='orders'){
-    const writable=[...adminRoles,'vendedor','suporte'].includes(member.role);
-    return '<h1>Pedidos pelo WhatsApp</h1>'+list(data.map(l=>row(l.customer+' · '+l.city,
-      l.state+' · '+l.seller_name+' · '+date(l.created),
-      '<p>'+l.items.map(x=>e(x.qty+' × '+x.name+' · '+x.color+' · '+x.storage)).join('<br>')+'</p>'+
-      '<p>'+e(brl(l.subtotal-l.discount))+(l.coupon?' · cupom '+e(l.coupon):'')+'</p>'+
-      (writable&&l.state!=='vendido'?form('orders',l.id,opts('Status','state',member.role==='suporte'?states.filter(s=>s!=='vendido'):states,l.state),
-        'Atualizar pedido'):''))));
   }
   if(name==='team'){
     const invite=form('team','',field('Nome','name','','required')+field('E-mail','email','','type="email" required')+opts('Papel','role',roles),'Gerar convite');
@@ -285,11 +277,12 @@ async function show(next){
   try {
     const view=await panels(next);
     if(current===sequence){
-      const style=next==='dashboard'?' qcell-overview':next==='sold-items'?' qcell-sold-workspace':'';
+      const style=next==='dashboard'?' qcell-overview':next==='sold-items'?' qcell-sold-workspace':next==='orders'?' qcell-kanban-workspace':'';
       app.innerHTML='<section class="qcell-panel qcell-section'+style+'">'+view+'</section>';
       window.lucide?.createIcons();
       if(next==='dashboard') setupOverview();
       if(next==='sold-items') mountSoldItems(app.querySelector('#sold-items-report'));
+      if(next==='orders') bindKanban(app.querySelector('#orders-board'));
     }
   } catch(error) {
     if(current===sequence) app.innerHTML='<p class="qcell-panel" role="alert">'+e(error.message)+'</p>';
@@ -318,7 +311,7 @@ async function init(){
     if(location.hash.startsWith('#convite=')) return login();
     member=await call('admin/session');
     mountAdminNavigation();
-    await show('dashboard');
+    await show(location.hash==='#pedidos'?'orders':'dashboard');
   } catch(error){
     login(location.hash==='#primeiro-acesso'?'setup':'login');
     if(error.status!==401) statusLine.textContent=error.message;

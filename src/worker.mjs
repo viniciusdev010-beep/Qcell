@@ -1,6 +1,7 @@
 import { neon } from '@neondatabase/serverless';
 import { dashboardReport } from './dashboard-report.mjs';
 import { soldItemsReport } from './sold-items.mjs';
+import { ordersBoard } from './orders-board.mjs';
 
 const roles = ['admin','gerente','vendedor','suporte','leitura'];
 const managers = ['dono','admin','gerente'];
@@ -169,6 +170,7 @@ export async function api(request, env, sql) {
   await sql`UPDATE members SET last_seen=now() WHERE id=${member.id} AND (last_seen IS NULL OR last_seen<now()-interval '1 minute')`;
   if(action==='session' && get) return json(member);
   if(action==='orders'){
+    if(get&&url.searchParams.get('view')==='kanban') return json(await ordersBoard(sql,url.searchParams));
     if(get) return json(await sql`SELECT l.id,l.customer,l.city,l.items,l.subtotal,l.discount,l.coupon,l.state,l.created,s.name AS seller_name
       FROM leads l JOIN sellers s ON s.id=l.seller ORDER BY l.created DESC LIMIT 200`);
     requireRole(member,[...managers,'vendedor','suporte']);
