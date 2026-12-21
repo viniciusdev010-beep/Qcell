@@ -135,10 +135,10 @@ BEGIN
   msg:=msg||chr(10)||buyer||' • '||town||chr(10)||'Pedido '||ref::text;
   FOR line IN SELECT * FROM jsonb_array_elements(q->'items') LOOP
     msg:=msg||chr(10)||(line->>'qty')||' x '||(line->>'name')||' ('||(line->>'condition')||', '||
-      (line->>'color')||', '||(line->>'storage')||') • R$ '||replace(to_char((line->>'price')::numeric/100,'FM999999990.00'),'.',',')||' por unidade';
+      (line->>'color')||', '||(line->>'storage')||') • R$ '||translate(to_char((line->>'price')::numeric/100,'FM999,999,990.00'),',.','.,')||' por unidade';
   END LOOP;
-  IF code<>'' THEN msg:=msg||chr(10)||'Cupom '||code||' • desconto R$ '||replace(to_char((q->>'discount')::numeric/100,'FM999999990.00'),'.',','); END IF;
-  msg:=msg||chr(10)||'Total R$ '||replace(to_char((q->>'total')::numeric/100,'FM999999990.00'),'.',',');
+  IF code<>'' THEN msg:=msg||chr(10)||'Cupom '||code||' • desconto R$ '||translate(to_char((q->>'discount')::numeric/100,'FM999,999,990.00'),',.','.,'); END IF;
+  msg:=msg||chr(10)||'Total R$ '||translate(to_char((q->>'total')::numeric/100,'FM999,999,990.00'),',.','.,');
   INSERT INTO leads(id,customer,city,seller,items,subtotal,discount,coupon,whatsapp)
     VALUES(ref,buyer,town,picked.id,q->'items',(q->>'subtotal')::int,(q->>'discount')::int,nullif(code,''),picked.phone||'|'||msg);
   RETURN jsonb_build_object('id',ref,'url',picked.phone||'|'||msg);
