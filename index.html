@@ -44,7 +44,10 @@
       }
     }
   </script>
-<meta name="description" content="Compare smartphones novos e seminovos da Qcell. Escolha cor e armazenamento e consulte a loja pelo WhatsApp.">
+<meta name="theme-color" content="#020617">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Compare smartphones novos e seminovos da Qcell. Escolha cor e armazenamento e consulte a loja pelo WhatsApp.">
 <style>
 html{scroll-behavior:smooth;scroll-padding-top:145px}
 .spot{background:radial-gradient(ellipse at 75% 65%,#183565,transparent 54%),#080f20;border-bottom:1px solid #213457}
@@ -253,6 +256,30 @@ details{border-bottom:1px solid #263449;padding-bottom:10px}
   </main>
 
 <dialog id="zoom" class="m-auto bg-slate-950 text-white rounded-xl backdrop:bg-black/80" onclick="this.close()"><button class="block p-3">Fechar ×</button><img class="max-h-[75vh] max-w-[90vw]" alt="Imagem ampliada do aparelho"></dialog>
+<section aria-label="Vantagens da Qcell" class="max-w-7xl mx-auto px-5 pb-4">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+      <i data-lucide="shield-check" class="w-6 h-6 text-emerald-400"></i>
+      <h3 class="mt-2 font-bold text-white text-sm">Garantia da loja</h3>
+      <p class="mt-1 text-xs text-slate-400 leading-relaxed">Aparelho conferido e garantia combinada no atendimento, sem letra miúda.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+      <i data-lucide="refresh-ccw" class="w-6 h-6 text-sky-400"></i>
+      <h3 class="mt-2 font-bold text-white text-sm">Seu usado na troca</h3>
+      <p class="mt-1 text-xs text-slate-400 leading-relaxed">Avaliamos seu aparelho atual e abatemos no valor do novo.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+      <i data-lucide="credit-card" class="w-6 h-6 text-violet-400"></i>
+      <h3 class="mt-2 font-bold text-white text-sm">Pagamento facilitado</h3>
+      <p class="mt-1 text-xs text-slate-400 leading-relaxed">Pix, cartão e parcelamento simulado em até 12x no anúncio.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+      <i data-lucide="message-circle" class="w-6 h-6 text-[#25D366]"></i>
+      <h3 class="mt-2 font-bold text-white text-sm">Atendimento no WhatsApp</h3>
+      <p class="mt-1 text-xs text-slate-400 leading-relaxed">Você fala com um vendedor de verdade pra confirmar estoque e entrega.</p>
+    </div>
+  </div>
+</section>
 <footer id="como-comprar" class="max-w-7xl mx-auto px-5 py-12 text-slate-300 text-sm">
 <h2 class="text-white text-2xl font-bold">Antes de comprar</h2>
 <details><summary>Como faço meu pedido?</summary>Escolha o modelo, a cor e a capacidade. Envie sua seleção pelo WhatsApp para confirmar o estoque e o preço final. A sacola não reserva aparelhos.</details>
@@ -415,10 +442,10 @@ details{border-bottom:1px solid #263449;padding-bottom:10px}
           </div>
           <div class="flex justify-between text-slate-400">
             <span>Frete</span>
-            <span class="text-emerald-400 font-medium">Grátis</span>
+            <span class="text-amber-300 font-medium">A combinar</span>
           </div>
           <div class="flex justify-between text-white font-extrabold text-lg pt-2 border-t border-slate-800">
-            <span>Total</span>
+            <span>Total <span class="text-xs font-medium text-slate-400">(sem frete)</span></span>
             <span id="cartTotal">R$ 0,00</span>
           </div>
         </div>
@@ -631,7 +658,7 @@ details{border-bottom:1px solid #263449;padding-bottom:10px}
                   <span class="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-[11px] text-slate-300 font-medium">
                     ${escapeHtml(product.camera)}
                   </span>
-                  ${batteryTagHtml}${product.stock==null ? "" : `<span class="text-xs text-sky-300">${product.stock} em estoque</span>`}
+                  ${batteryTagHtml}${product.stock==null ? `<span class="text-xs font-semibold text-amber-300">Consultar estoque</span>` : `<span class="text-xs text-sky-300">${product.stock} em estoque</span>`}
                 </div>
               </div>
             </div>
